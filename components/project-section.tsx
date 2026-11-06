@@ -38,7 +38,7 @@ function ProjectContainer({ setSelectedProject }: ProjectContainerProps) {
               style={{ willChange: "transform, opacity" }}
               className="group cursor-pointer relative brutal-border bg-white dark:bg-zinc-800 shadow-[8px_8px_0_0_#000] dark:shadow-[8px_8px_0_0_white] hover:shadow-[0px_0px_0_0_#000] dark:hover:shadow-[0px_0px_0_0_white] flex flex-col hover:translate-x-2 hover:translate-y-2 transition-all duration-300 transform-gpu"
             >
-              <div className="w-full relative overflow-hidden border-b-4 border-black dark:border-white bg-zinc-200 dark:bg-zinc-800 aspectvide">
+              <div className="w-full relative overflow-hidden border-b-4 border-black dark:border-white bg-zinc-200 dark:bg-zinc-800 aspect-video">
                 {project.images && project.images.length > 0 ? (
                   <img
                     src={project.images[0]}
