@@ -1,102 +1,141 @@
 "use client";
 
-import { PROJECTS, PROJECTS_INTERFACE } from "@/utils/static-data";
-import { motion } from "motion/react";
-import { ArrowRight, Briefcase } from "lucide-react";
+import type { PROJECTS_INTERFACE } from "@/utils/static-data";
+import { ArrowRight, Briefcase, Monitor, Server } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import ProjectModal from "./project-modal";
 
 interface ProjectContainerProps {
+  projects: PROJECTS_INTERFACE[];
   setSelectedProject: (project: PROJECTS_INTERFACE) => void;
 }
 
-function ProjectContainer({ setSelectedProject }: ProjectContainerProps) {
+const PROJECT_GROUPS = [
+  {
+    category: "frontend",
+    title: "Frontend",
+    description: "Web and mobile experiences, from storefronts to interactive dashboards.",
+    icon: Monitor,
+    accent: "bg-pink-300 text-black",
+  },
+  {
+    category: "backend",
+    title: "Backend",
+    description: "APIs, data pipelines, and the systems behind the experience.",
+    icon: Server,
+    accent: "bg-zinc-200 text-black dark:bg-zinc-700 dark:text-white",
+  },
+] as const;
+
+function ProjectCard({
+  project,
+  onSelect,
+}: {
+  project: PROJECTS_INTERFACE;
+  onSelect: (project: PROJECTS_INTERFACE) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(project)}
+      className="group relative flex h-full w-full min-w-0 cursor-pointer flex-col overflow-hidden border-[3px] border-black bg-white text-left shadow-[5px_5px_0_0_#000] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[7px_7px_0_0_#000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-500 dark:border-white dark:bg-zinc-800 dark:shadow-[5px_5px_0_0_#fff] dark:hover:shadow-[7px_7px_0_0_#fff]"
+    >
+      <div className="relative aspect-video w-full overflow-hidden border-b-[3px] border-black bg-zinc-100 dark:border-white dark:bg-zinc-950">
+        {project.images.length > 0 ? (
+          <Image
+            src={/^https:\/\//i.test(project.images[0]) || project.images[0].startsWith("/") ? project.images[0] : "/" + project.images[0]}
+            alt={project.title}
+            fill
+            unoptimized
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-contain transition-transform duration-300 group-hover:scale-[1.025]"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center">
+            <Briefcase size={48} className="opacity-30" />
+          </div>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h4 className="text-xl font-black leading-tight tracking-tight uppercase group-hover:text-pink-600 dark:group-hover:text-pink-400">
+          {project.title}
+        </h4>
+        <p className="mt-3 mb-5 flex-1 text-sm font-medium leading-relaxed text-zinc-700 dark:text-zinc-300">
+          {project.shortDesc}
+        </p>
+        <div className="mb-5 flex flex-wrap gap-1.5">
+          {project.tech.slice(0, 3).map((tech) => (
+            <span key={tech} className="border border-black bg-zinc-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wide dark:border-zinc-500 dark:bg-zinc-700">
+              {tech}
+            </span>
+          ))}
+          {project.tech.length > 3 && (
+            <span className="border border-black bg-zinc-100 px-2 py-1 text-[10px] font-bold dark:border-zinc-500 dark:bg-zinc-700">
+              +{project.tech.length - 3}
+            </span>
+          )}
+        </div>
+        <span className="flex items-center justify-between gap-2 border-t border-zinc-300 pt-3 text-xs font-black uppercase tracking-wide dark:border-zinc-600">
+          View project <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+        </span>
+      </div>
+    </button>
+  );
+}
+
+function ProjectContainer({ projects: allProjects, setSelectedProject }: ProjectContainerProps) {
   return (
     <section
       id="projects"
-      className="py-12 lg:py-24 bg-[#FDFBF7] dark:bg-zinc-900 border-y-4 border-black dark:border-white overflow-hidden"
+      className="overflow-hidden border-y-4 border-black bg-[#FDFBF7] py-12 dark:border-white dark:bg-zinc-900 lg:py-24"
     >
-      <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-5xl md:text-7xl font-black uppercase text-black dark:text-white mb-12 flex flex-col">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <h2 className="mb-6 flex flex-col text-5xl font-black uppercase tracking-tight text-black dark:text-white md:text-7xl">
           <span>Proof of</span>
           <span className="text-[#ff3366]">Execution.</span>
         </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {PROJECTS.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.1 }}
-              transition={{
-                duration: 0.4,
-                delay: index * 0.1,
-                ease: "easeOut",
-              }}
-              onClick={() => setSelectedProject(project)}
-              style={{ willChange: "transform, opacity" }}
-              className="group cursor-pointer relative brutal-border bg-white dark:bg-zinc-800 shadow-[8px_8px_0_0_#000] dark:shadow-[8px_8px_0_0_white] hover:shadow-[0px_0px_0_0_#000] dark:hover:shadow-[0px_0px_0_0_white] flex flex-col hover:translate-x-2 hover:translate-y-2 transition-all duration-300 transform-gpu"
-            >
-              <div className="w-full relative overflow-hidden border-b-4 border-black dark:border-white bg-zinc-200 dark:bg-zinc-800 aspect-video">
-                {project.images && project.images.length > 0 ? (
-                  <img
-                    src={project.images[0]}
-                    alt={project.title}
-                    className="group-hover:scale-110 transition-transform duration-700 w-full h-full object-contain aspect-video"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <Briefcase
-                      size={64}
-                      className="opacity-30 text-black dark:text-white"
-                    />
-                  </div>
-                )}
-
-                <div
-                  className={`absolute inset-0 opacity-60 mix-blend-multiply dark:mix-blend-overlay group-hover:opacity-0 transition-opacity duration-500`}
-                ></div>
-
-                <div className="absolute bottom-4 right-4 bg-white dark:bg-zinc-900 text-black dark:text-white px-3 py-1 font-bold border-2 border-black dark:border-white shadow-[2px_2px_0_0_#000] dark:shadow-[2px_2px_0_0_#FFF] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 z-10">
-                  View Details <ArrowRight size={16} />
-                </div>
-              </div>
-
-              <div className="p-6 grow flex flex-col">
-                <h3 className="text-2xl font-black uppercase mb-2 group-hover:text-pink-600 dark:group-hover:text-lime-400 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="font-medium text-zinc-700 dark:text-zinc-300 mb-6 grow">
-                  {project.shortDesc}
-                </p>
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {project.tech.slice(0, 3).map((t) => (
-                    <span
-                      key={t}
-                      className="text-xs font-bold uppercase tracking-wider px-2 py-1 bg-zinc-200 dark:bg-zinc-700 border border-black dark:border-zinc-500"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                  {project.tech.length > 3 && (
-                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-1 bg-zinc-200 dark:bg-zinc-700 border border-black dark:border-zinc-500">
-                      +{project.tech.length - 3}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </motion.div>
+        <nav aria-label="Project categories" className="mb-10 flex flex-wrap gap-3 lg:mb-14">
+          {PROJECT_GROUPS.map(({ category, title }) => (
+            <a key={category} href={"#projects-" + category} className="flex items-center gap-2 border-2 border-black bg-white px-3 py-2 text-xs font-black uppercase tracking-wide transition-colors hover:bg-pink-300 hover:text-black dark:border-white dark:bg-zinc-800 dark:hover:bg-pink-300 sm:text-sm">
+              {title}
+              <span className="opacity-60">{String(allProjects.filter((project) => project.category === category).length).padStart(2, "0")}</span>
+              <ArrowRight size={14} />
+            </a>
           ))}
+        </nav>
+        <div className="space-y-14 lg:space-y-20">
+          {PROJECT_GROUPS.map(({ category, title, description, icon: Icon, accent }, index) => {
+            const projects = allProjects.filter((project) => project.category === category);
+            return (
+              <section key={category} id={"projects-" + category} aria-labelledby={"heading-" + category} className="scroll-mt-28">
+                <header className="mb-7 border-b-[3px] border-black pb-5 dark:border-white">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className={"flex h-11 w-11 shrink-0 items-center justify-center border-2 border-black dark:border-white " + accent}>
+                        <Icon size={23} aria-hidden="true" />
+                      </span>
+                      <h3 id={"heading-" + category} className="text-3xl font-black uppercase tracking-tight sm:text-4xl">{title}</h3>
+                    </div>
+                    <span className="shrink-0 font-mono text-xs font-bold text-zinc-600 dark:text-zinc-400">0{index + 1} / {String(projects.length).padStart(2, "0")} PROJECTS</span>
+                  </div>
+                  <p className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-base">{description}</p>
+                </header>
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                  {projects.map((project) => (
+                    <ProjectCard key={project.id} project={project} onSelect={setSelectedProject} />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
 
-export default function ProjectSection() {
+export default function ProjectSection({ projects }: { projects: PROJECTS_INTERFACE[] }) {
   const [selectedProject, setSelectedProject] =
     useState<PROJECTS_INTERFACE | null>(null);
 
@@ -114,8 +153,8 @@ export default function ProjectSection() {
 
   return (
     <>
-      <ProjectContainer setSelectedProject={setSelectedProject} />
-      <ProjectModal
+      <ProjectContainer projects={projects} setSelectedProject={setSelectedProject} />
+      <ProjectModal key={selectedProject?.id ?? "closed"}
         selectedProject={selectedProject}
         setSelectedProject={setSelectedProject}
       />

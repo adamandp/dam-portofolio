@@ -13,25 +13,12 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-interface PROJECTS_INTERFACE {
-  id: number;
-  title: string;
-  shortDesc: string;
-  fullDesc: string;
-  tech: string[];
-  challenges: string;
-  color: string;
-  darkColor: string;
-  textColor: string;
-  darkTextColor: string;
-  images: string[];
-  deploymentUrL?: string;
-  sourceCodeUrl: string;
-}
+import type { PROJECTS_INTERFACE } from "@/utils/static-data";
+import Image from "next/image";
 
 interface ProjectModalProps {
   selectedProject: PROJECTS_INTERFACE | null;
-  setSelectedProject: (project: any | null) => void;
+  setSelectedProject: (project: PROJECTS_INTERFACE | null) => void;
 }
 
 export default function ProjectModal({
@@ -83,14 +70,6 @@ export default function ProjectModal({
 
     return () => clearInterval(intervalId);
   }, [isAutoScrolling, scrollNext, totalImages, currentIndex]);
-
-  useEffect(() => {
-    setCurrentIndex(0);
-    setIsAutoScrolling(true);
-    if (scrollRef.current) {
-      scrollRef.current.scrollTo({ left: 0 });
-    }
-  }, [selectedProject]);
 
   return (
     <AnimatePresence>
@@ -155,12 +134,11 @@ export default function ProjectModal({
                               key={idx}
                               className="w-full shrink-0 snap-center aspect-video relative bg-zinc-200 dark:bg-zinc-800"
                             >
-                              <img
-                                src={img}
+                              <Image
+                                src={/^https:\/\//i.test(img) || img.startsWith("/") ? img : "/" + img}
                                 alt={`${selectedProject.title} screenshot ${idx + 1}`}
-                                className="w-full h-full object-contain"
-                                loading="lazy"
-                                decoding="async"
+                                fill unoptimized sizes="(max-width: 900px) 100vw, 900px"
+                                className="object-contain"
                               />
                             </div>
                           ),
@@ -198,7 +176,7 @@ export default function ProjectModal({
                       <div className="flex items-center justify-between mt-4">
                         {/* Dot Indicators */}
                         <div className="flex items-center gap-2">
-                          {selectedProject.images.map((_: any, idx: number) => (
+                          {selectedProject.images.map((_, idx) => (
                             <button
                               key={idx}
                               onClick={() => scrollToIndex(idx)}

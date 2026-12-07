@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import SectionHeader from "./section-header";
-import { Globe, Mail, Send } from "lucide-react";
+import { Globe, Mail } from "lucide-react";
 
 export default function ContactSection() {
   return (
@@ -33,7 +33,7 @@ export default function ContactSection() {
             </h3>
             <p className="text-xl font-medium mb-10 max-w-md text-zinc-700 dark:text-zinc-300">
               Whether you need a full architectural overhaul or a
-              high-performance feature implementation, I'm ready to engineer the
+              high-performance feature implementation, I&apos;m ready to engineer the
               solution.
             </p>
 

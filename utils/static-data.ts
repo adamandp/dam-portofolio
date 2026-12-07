@@ -1,5 +1,6 @@
 interface PROJECTS_INTERFACE {
   id: number;
+  category: "frontend" | "backend";
   title: string;
   shortDesc: string;
   fullDesc: string;
@@ -17,6 +18,7 @@ interface PROJECTS_INTERFACE {
 const PROJECTS: PROJECTS_INTERFACE[] = [
   {
     id: 6,
+    category: "frontend",
     title: "Chat with PDF — Frontend",
     shortDesc:
       "Interactive PDF workspace with document uploads, previews, and streaming chat.",
@@ -50,6 +52,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
   },
   {
     id: 7,
+    category: "backend",
     title: "Chat with PDF — Backend",
     shortDesc:
       "PDF processing and streaming chat API with background jobs and vector storage.",
@@ -78,6 +81,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
   },
   {
     id: 1,
+    category: "frontend",
     title: "Creamy Cream",
     shortDesc:
       "Full-featured e-commerce storefront with cart and checkout simulation.",
@@ -123,6 +127,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
   },
   {
     id: 8,
+    category: "backend",
     title: "Creamy Cream — Backend",
     shortDesc:
       "E-commerce API for product catalogs, carts, orders, and promotions.",
@@ -150,6 +155,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
   },
   {
     id: 5,
+    category: "frontend",
     title: "Shop Control",
     shortDesc: "Next-gen e-commerce analytics & management suite.",
     fullDesc:
@@ -182,6 +188,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
   },
   {
     id: 2,
+    category: "frontend",
     title: "Company Profile",
     shortDesc: "Neo-brutalist landing page for a modern advertising agency.",
     fullDesc:
@@ -213,6 +220,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
   },
   {
     id: 3,
+    category: "frontend",
     title: "Neural Classifier — Web",
     shortDesc:
       "Web app for classifying brain signals into neurological conditions.",
@@ -245,6 +253,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
 
   {
     id: 9,
+    category: "backend",
     title: "Neural Classifier — Backend",
     shortDesc:
       "EEG signal processing and machine learning inference API.",
@@ -274,6 +283,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
   },
   {
     id: 10,
+    category: "frontend",
     title: "Neural Classifier — Mobile",
     shortDesc:
       "Mobile interface for exploring EEG signal classification and analysis.",
@@ -308,6 +318,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
   },
   {
     id: 4,
+    category: "frontend",
     title: "Rate Rush",
     shortDesc:
       "Logistics aggregator for comparing shipping rates across multiple couriers.",

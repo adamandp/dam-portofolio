@@ -7,7 +7,12 @@ import ProjectSection from "@/components/project-section";
 import ContactSection from "@/components/contact-section";
 import MarqueeSection from "@/components/marquee-section";
 
-export default function Home() {
+import { listPortfolioProjects } from "@/lib/portfolio-projects";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const projects = await listPortfolioProjects();
   return (
     <div
       className={`bg-[#FDFBF7] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans selection:bg-lime-400 selection:text-black transition-colors duration-300`}
@@ -18,7 +23,7 @@ export default function Home() {
         <MarqueeSection />
         <AboutSection />
         <SkillSection />
-        <ProjectSection />
+        <ProjectSection projects={projects} />
         <ContactSection />
       </div>
       <Footer />

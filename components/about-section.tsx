@@ -36,7 +36,7 @@ export default function AboutSection() {
             className="space-y-6 text-lg md:text-xl font-medium"
           >
             <p>
-              I don't just write code; I solve complex architectural problems.
+              I don&apos;t just write code; I solve complex architectural problems.
               With a profound understanding of both client-side aesthetics and
               server-side mechanics, I deliver end-to-end solutions that drive
               measurable business results.
@@ -52,7 +52,7 @@ export default function AboutSection() {
             </p>
             <p>
               I thrive in environments that demand high standards and innovative
-              thinking. If you need a product built right the first time, you're
+              thinking. If you need a product built right the first time, you&apos;re
               in the right place.
             </p>
 
