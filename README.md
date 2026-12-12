@@ -123,3 +123,6 @@ Production-only environment variables:
 - VISITOR_ANALYTICS_AUTHORIZATION: server-only Authorization header, stored as a secret
 
 For another application, reuse the browser event schema and authenticated server endpoint with its own application name and allowed public paths/origin. Dashboard Application filter discovers the new app from Loki. Do not expose the shared authorization header in NEXT_PUBLIC variables. Rate limiting is per server instance and analytics counts are estimates, not billing or security metrics.
+
+### Frontend monitoring (Faro)
+Production enables the Faro SDK with `NEXT_PUBLIC_FARO_ENABLED=true`. Only public pages on the canonical portfolio domains send telemetry to `https://alloy.adamandp.com/collect`. Faro collects numeric Web Vitals and redacted error types; it does not collect raw errors, stack traces, console logs, user identity, or full query strings. Existing privacy preferences, DNT and GPC are checked before sending. Visitor counts and sessions remain in the existing Visitor Analytics pipeline; Faro signals use a separate Loki stream. Keep the flag disabled in development and preview.

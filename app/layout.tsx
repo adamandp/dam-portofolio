@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { isIndexableEnvironment, personName, siteDescription, siteTitle, siteUrl } from "@/lib/seo";
 import VisitorAnalytics from "@/components/visitor-analytics";
+import FaroMonitoring from "@/components/faro-monitoring";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../assets/styles/globals.css";
@@ -40,6 +41,7 @@ export default function RootLayout({
         >
           {children}
           <VisitorAnalytics />
+          <FaroMonitoring />
         </ThemeProvider>
       </body>
     </html>
