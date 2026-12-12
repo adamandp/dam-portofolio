@@ -39,7 +39,7 @@ export default function ContactSection() {
 
             <div className="space-y-6 text-c-6 md:text-c-7 lg:text-c-8">
               <a
-                href="mailto:hello@example.com"
+                href="mailto:adamanandaputra@gmail.com"
                 className="flex items-center space-x-4 font-bold group"
               >
                 <div className="p-4 bg-yellow-300 text-black border-4 border-black dark:border-white transition-all group-hover:translate-x-1 group-hover:translate-y-1">

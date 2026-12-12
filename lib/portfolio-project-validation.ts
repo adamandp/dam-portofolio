@@ -17,11 +17,12 @@ function webUrl(value: unknown): string {
 
 function imagePath(value: unknown): string {
   const raw = boundedText(value, 2048, true);
-  if (/^\/?projects\/[A-Za-z0-9._/-]+$/.test(raw) && !raw.split("/").includes("..")) return "/" + raw.replace(/^\/+/, "");
   const url = new URL(raw);
   const endpoint = process.env.PORTFOLIO_STORAGE_ENDPOINT;
   const bucket = process.env.PORTFOLIO_STORAGE_BUCKET;
-  if (!endpoint || !bucket || url.origin !== new URL(endpoint).origin || !url.pathname.startsWith("/" + bucket + "/projects/") || url.username || url.password || url.search || url.hash) {
+  const publicOrigin = process.env.PORTFOLIO_PLAYGROUND === "1" && process.env.PORTFOLIO_PUBLIC_STORAGE_ORIGIN === "https://playground.adamandp.com"
+    ? "https://playground.adamandp.com" : endpoint && new URL(endpoint).origin;
+  if (!endpoint || !bucket || url.origin !== publicOrigin || !url.pathname.startsWith("/" + bucket + "/projects/") || url.username || url.password || url.search || url.hash) {
     throw new Error("Invalid project image URL.");
   }
   return raw;
@@ -37,6 +38,8 @@ export function validatePortfolioProject(input: unknown): Project {
   if (!validProjectId(p.id) || (p.category !== "frontend" && p.category !== "backend")) throw new Error("Invalid project identity.");
   if (!Array.isArray(p.tech) || p.tech.length > 50 || !Array.isArray(p.images) || p.images.length > 60) throw new Error("Invalid project list fields.");
   return {
+    updatedAt: typeof p.updatedAt === "string" && Number.isFinite(Date.parse(p.updatedAt)) ? p.updatedAt : undefined,
+    isPublic: p.isPublic === true,
     id: p.id, category: p.category, title: boundedText(p.title, 200, true),
     shortDesc: boundedText(p.shortDesc, 1000, true), fullDesc: boundedText(p.fullDesc, 20000),
     challenges: boundedText(p.challenges, 20000), tech: p.tech.map((v) => boundedText(v, 120, true)),

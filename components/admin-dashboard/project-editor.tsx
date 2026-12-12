@@ -57,7 +57,7 @@ export function ProjectEditor({
     if (saving) return;
     setSaving(true);
     setSaveError("");
-    try { await onSave(toProject(draft, project?.id ?? Date.now())); }
+    try { await onSave({...toProject(draft, project?.id ?? Date.now()), updatedAt:project?.updatedAt}); }
     catch (error) { setSaveError(error instanceof Error ? error.message : "Unable to save project."); }
     finally { setSaving(false); }
   }
@@ -118,6 +118,14 @@ export function ProjectEditor({
               </div>
             </section>
 
+            <EditorSeparator />
+            <section className="flex shrink-0 flex-col gap-3">
+              <h3 className="text-sm font-semibold">Portfolio visibility</h3>
+              <div className="flex items-center justify-between gap-4 rounded-xl border bg-card p-4">
+                <div><Label htmlFor="project-visibility">Show in portfolio</Label><p className="mt-1 text-xs text-muted-foreground">{draft.isPublic ? "Visible on the public portfolio." : "Only visible in the admin dashboard and registry."}</p></div>
+                <button id="project-visibility" type="button" role="switch" aria-checked={draft.isPublic} aria-label="Show in portfolio" onClick={() => updateField("isPublic", !draft.isPublic)} className={"relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-ring " + (draft.isPublic ? "bg-primary" : "bg-muted-foreground/35")}><span className={"absolute top-0.5 size-5 rounded-full bg-white shadow transition-transform " + (draft.isPublic ? "translate-x-[22px] left-0" : "translate-x-0.5 left-0")} /></button>
+              </div>
+            </section>
             <EditorSeparator />
 
             <section className="flex shrink-0 flex-col gap-3">

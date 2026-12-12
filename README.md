@@ -100,3 +100,12 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 _Engineered with ☕ and passion by **Adam Developer**._
+
+
+## Production release and SEO
+
+- Canonical domain: https://adamandp.com. Production exposes /robots.txt, /sitemap.xml, and public project detail URLs. Preview is noindex.
+- Run pnpm test, pnpm lint, pnpm typecheck, pnpm build before release.
+- The release has a temporary legacy read bridge. Stage a production deployment without assigning the domain, verify it, then promote and apply the relational migration with a backup. Admin writes require the relational schema.
+- Submit the production sitemap in Google Search Console, verify ownership, inspect the home page and representative project URLs, and enable Search generative AI visibility where available. Indexing and ranking are not guaranteed.
+- Object storage maintenance: direct deletion is disabled until all environments are checked. Run the read-only storage audit using appropriately scoped storage-read credentials. Never treat a single database as the complete reference set when a bucket is shared.

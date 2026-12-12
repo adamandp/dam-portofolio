@@ -13,6 +13,8 @@ if (!endpointValue || !region || !bucketName || !accessKey || !secretKey) {
 }
 
 const endpoint = new URL(endpointValue);
+const publicOrigin = process.env.PORTFOLIO_PLAYGROUND === "1" && process.env.PORTFOLIO_PUBLIC_STORAGE_ORIGIN === "https://playground.adamandp.com"
+  ? "https://playground.adamandp.com" : endpoint.origin;
 export const portfolioBucket: string = bucketName;
 export const maxPortfolioImageSize = 4 * 1024 * 1024;
 
@@ -28,12 +30,12 @@ export const portfolioStorage = new Client({
 
 export function getPortfolioPublicUrl(objectKey: string) {
   const encodedKey = objectKey.split("/").map(encodeURIComponent).join("/");
-  return endpoint.origin + "/" + encodeURIComponent(portfolioBucket) + "/" + encodedKey;
+  return publicOrigin + "/" + encodeURIComponent(portfolioBucket) + "/" + encodedKey;
 }
 
 export function getPortfolioObjectKey(publicUrl: string) {
   const parsed = new URL(publicUrl);
-  if (parsed.origin !== endpoint.origin) return null;
+  if (parsed.origin !== publicOrigin) return null;
 
   const prefix = "/" + portfolioBucket + "/";
   if (!parsed.pathname.startsWith(prefix)) return null;

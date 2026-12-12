@@ -20,6 +20,7 @@ export default function HeroSection() {
             STATUS: ACCEPTING NEW CHALLENGES
           </div>
 
+          <p className="mb-4 text-base font-bold">Adam Ananda Putra · Fullstack Developer</p>
           <h1 className="text-c-16 sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[1.1] tracking-tighter uppercase mb-8">
             build
             <br />
@@ -46,7 +47,7 @@ export default function HeroSection() {
             </a>
 
             <a
-              href="#contact"
+              href="https://github.com/adamandp" target="_blank" rel="noopener noreferrer"
               className="bg-white text-black dark:bg-black dark:text-white brutal-button brutal-border flex items-center justify-center gap-1.5 px-3 py-1.5 sm:px-5 sm:py-2.5 text-xs sm:text-sm lg:text-base shadow-[3px_3px_0px_0px_black] dark:shadow-[3px_3px_0px_0px_white] hover:shadow-[1px_1px_0px_0px] dark:hover:shadow-[1px_1px_0px_0px] hover:translate-x-1 hover:translate-y-1 w-fit"
             >
               <GithubIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />

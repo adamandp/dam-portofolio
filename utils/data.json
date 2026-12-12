@@ -21,10 +21,10 @@
     "textColor": "text-white",
     "darkTextColor": "dark:text-white",
     "images": [
-      "/projects/chat-with-pdf/chat-with-pdf-1.png",
-      "/projects/chat-with-pdf/chat-with-pdf-2.png",
-      "/projects/chat-with-pdf/chat-with-pdf-3.png",
-      "/projects/chat-with-pdf/chat-with-pdf-4.png"
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/chat-with-pdf/chat-with-pdf-1.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/chat-with-pdf/chat-with-pdf-2.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/chat-with-pdf/chat-with-pdf-3.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/chat-with-pdf/chat-with-pdf-4.png"
     ],
     "sourceCodeUrl": "https://github.com/adamandp/chat-with-pdf-fe",
     "deploymentUrL": "https://dam-chat-with-pdf.vercel.app/"
@@ -51,7 +51,7 @@
     "darkColor": "dark:bg-cyan-500",
     "textColor": "text-black",
     "darkTextColor": "dark:text-black",
-    "images": ["/projects/chat-with-pdf-be/chat-with-pdf-be.png"],
+    "images": ["https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/chat-with-pdf-be/chat-with-pdf-be.png"],
     "sourceCodeUrl": "https://github.com/adamandp/chat-with-pdf-be"
   },
   {
@@ -77,21 +77,21 @@
     "textColor": "text-black",
     "darkTextColor": "dark:text-black",
     "images": [
-      "projects/creamy-cream/creamy-cream-1.png",
-      "projects/creamy-cream/creamy-cream-2.png",
-      "projects/creamy-cream/creamy-cream-3.png",
-      "projects/creamy-cream/creamy-cream-4.png",
-      "projects/creamy-cream/creamy-cream-5.png",
-      "projects/creamy-cream/creamy-cream-6.png",
-      "projects/creamy-cream/creamy-cream-7.png",
-      "projects/creamy-cream/creamy-cream-8.png",
-      "projects/creamy-cream/creamy-cream-9.png",
-      "projects/creamy-cream/creamy-cream-10.png",
-      "projects/creamy-cream/creamy-cream-11.png",
-      "projects/creamy-cream/creamy-cream-12.png",
-      "projects/creamy-cream/creamy-cream-13.png",
-      "projects/creamy-cream/creamy-cream-14.png",
-      "projects/creamy-cream/creamy-cream-15.png"
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-1.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-2.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-3.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-4.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-5.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-6.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-7.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-8.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-9.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-10.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-11.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-12.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-13.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-14.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream/creamy-cream-15.png"
     ],
     "deploymentUrL": "https://dam-creamy-cream.vercel.app/",
     "sourceCodeUrl": "https://github.com/adamandp/dam-creamy-cream"
@@ -117,7 +117,7 @@
     "darkColor": "dark:bg-orange-500",
     "textColor": "text-black",
     "darkTextColor": "dark:text-black",
-    "images": ["/projects/creamy-cream-be/creamy-cream-be.png"],
+    "images": ["https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/creamy-cream-be/creamy-cream-be.png"],
     "sourceCodeUrl": "https://github.com/adamandp/dam-creamy-cream-be"
   },
   {
@@ -139,13 +139,13 @@
     "textColor": "text-white",
     "darkTextColor": "dark:text-white",
     "images": [
-      "projects/shop-control/shop-control-1.png",
-      "projects/shop-control/shop-control-2.png",
-      "projects/shop-control/shop-control-3.png",
-      "projects/shop-control/shop-control-4.png",
-      "projects/shop-control/shop-control-5.png",
-      "projects/shop-control/shop-control-6.png",
-      "projects/shop-control/shop-control-7.png"
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/shop-control/shop-control-1.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/shop-control/shop-control-2.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/shop-control/shop-control-3.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/shop-control/shop-control-4.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/shop-control/shop-control-5.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/shop-control/shop-control-6.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/shop-control/shop-control-7.png"
     ],
     "deploymentUrL": "https://dam-shop-control.vercel.app/",
     "sourceCodeUrl": "https://github.com/adamandp/dam-shop-control"
@@ -170,11 +170,11 @@
     "textColor": "text-white",
     "darkTextColor": "dark:text-white",
     "images": [
-      "projects/company-profile/company-profile-1.png",
-      "projects/company-profile/company-profile-2.png",
-      "projects/company-profile/company-profile-3.png",
-      "projects/company-profile/company-profile-4.png",
-      "projects/company-profile/company-profile-5.png"
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/company-profile/company-profile-1.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/company-profile/company-profile-2.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/company-profile/company-profile-3.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/company-profile/company-profile-4.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/company-profile/company-profile-5.png"
     ],
     "deploymentUrL": "https://dam-company-profile.vercel.app/",
     "sourceCodeUrl": "https://github.com/adamandp/dam-company-profile"
@@ -199,10 +199,10 @@
     "textColor": "text-black",
     "darkTextColor": "dark:text-black",
     "images": [
-      "projects/neural-classifier/neural-classifier-1.png",
-      "projects/neural-classifier/neural-classifier-2.png",
-      "projects/neural-classifier/neural-classifier-3.png",
-      "projects/neural-classifier/neural-classifier-4.png"
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/neural-classifier/neural-classifier-1.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/neural-classifier/neural-classifier-2.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/neural-classifier/neural-classifier-3.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/neural-classifier/neural-classifier-4.png"
     ],
     "deploymentUrL": "https://dam-neural-classifier.vercel.app/",
     "sourceCodeUrl": "https://github.com/adamandp/dam-neural-classifier"
@@ -230,7 +230,7 @@
     "darkColor": "dark:bg-indigo-600",
     "textColor": "text-white",
     "darkTextColor": "dark:text-white",
-    "images": ["/projects/neural-classifier-be/dam-neural-classifier.png"],
+    "images": ["https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/neural-classifier-be/dam-neural-classifier.png"],
     "sourceCodeUrl": "https://github.com/adamandp/dam-neural-classifier-full/tree/master/be"
   },
   {
@@ -254,12 +254,12 @@
     "textColor": "text-black",
     "darkTextColor": "dark:text-black",
     "images": [
-      "/projects/neural-classifier-mobile/dam-neural-classifier-1.png",
-      "/projects/neural-classifier-mobile/dam-neural-classifier-2.png",
-      "/projects/neural-classifier-mobile/dam-neural-classifier-3.png",
-      "/projects/neural-classifier-mobile/dam-neural-classifier-4.png",
-      "/projects/neural-classifier-mobile/dam-neural-classifier-5.png",
-      "/projects/neural-classifier-mobile/dam-neural-classifier-6.png"
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/neural-classifier-mobile/dam-neural-classifier-1.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/neural-classifier-mobile/dam-neural-classifier-2.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/neural-classifier-mobile/dam-neural-classifier-3.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/neural-classifier-mobile/dam-neural-classifier-4.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/neural-classifier-mobile/dam-neural-classifier-5.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/neural-classifier-mobile/dam-neural-classifier-6.png"
     ],
     "sourceCodeUrl": "https://github.com/adamandp/dam-neural-classifier-full/tree/master/mobile"
   },
@@ -283,9 +283,9 @@
     "textColor": "text-black",
     "darkTextColor": "dark:text-black",
     "images": [
-      "projects/rate-rush/rate-rush-1.png",
-      "projects/rate-rush/rate-rush-2.png",
-      "projects/rate-rush/rate-rush-3.png"
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/rate-rush/rate-rush-1.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/rate-rush/rate-rush-2.png",
+      "https://br-shy-heart-bip3yfqv.storage.c-5.ap-southeast-1.aws.neon.tech/portfolio-assets/projects/rate-rush/rate-rush-3.png"
     ],
     "deploymentUrL": "https://dam-rate-rush.vercel.app/",
     "sourceCodeUrl": "https://github.com/adamandp/dam-rate-rush"

@@ -15,6 +15,7 @@ export function parseTechnologies(value: string) {
 
 export function createProjectDraft(project?: Project) {
   return {
+    isPublic: project?.isPublic ?? false,
     title: project?.title ?? "",
     category: project?.category ?? "frontend" as Project["category"],
     shortDesc: project?.shortDesc ?? "",
@@ -46,6 +47,7 @@ export function hasDraftChanges(initial: ProjectDraft, draft: ProjectDraft) {
 export function toProject(draft: ProjectDraft, id: Project["id"]): Project {
   return {
     id,
+    isPublic: draft.isPublic,
     title: draft.title.trim(),
     category: draft.category,
     shortDesc: draft.shortDesc.trim(),

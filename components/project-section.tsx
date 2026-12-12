@@ -3,6 +3,8 @@
 import type { PROJECTS_INTERFACE } from "@/utils/static-data";
 import { ArrowRight, Briefcase, Monitor, Server } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { projectPath } from "@/lib/seo";
 import { useEffect, useState } from "react";
 import ProjectModal from "./project-modal";
 
@@ -123,7 +125,7 @@ function ProjectContainer({ projects: allProjects, setSelectedProject }: Project
                 </header>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                   {projects.map((project) => (
-                    <ProjectCard key={project.id} project={project} onSelect={setSelectedProject} />
+                    <div key={project.id} className="flex min-w-0 flex-col gap-3"><div className="flex-1"><ProjectCard project={project} onSelect={setSelectedProject} /></div><Link href={projectPath(project)} className="self-start text-sm font-semibold underline underline-offset-4">Read full project details</Link></div>
                   ))}
                 </div>
               </section>

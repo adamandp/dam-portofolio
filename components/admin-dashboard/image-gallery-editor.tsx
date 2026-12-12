@@ -30,6 +30,7 @@ export function ImageGalleryEditor({
     setUploadStatus("");
 
     try {
+      if (images.length + files.length > 60) throw new Error("A project can contain at most 60 images.");
       for (const file of files) {
         if (!["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"].includes(file.type) || file.size === 0 || file.size > 4 * 1024 * 1024) {
           throw new Error("Choose a supported image up to 4 MB.");

@@ -17,6 +17,7 @@ export async function loginAdmin(username: string, password: string): Promise<Au
     const response = await accountsRequest("/auth/login", { method: "POST", body: JSON.stringify({ username, password, role: REQUIRED_ROLE }) });
     if (response.status === 429) return { error: "Too many attempts. Try again later." };
     if (response.status === 401 || response.status === 403) return { error: "Invalid credentials or access denied." };
+    if (response.status === 400 || response.status === 422) return { error: "Invalid username, password, or account role." };
     if (!response.ok) return { error: "Accounts Service is temporarily unavailable." };
     return outcome((await storeSession(response)).status);
   } catch { return { error: "Accounts Service is temporarily unavailable." }; }

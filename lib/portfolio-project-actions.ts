@@ -15,8 +15,13 @@ export async function saveProjectAction(input: unknown, mode: "create" | "edit")
     const data = await persistPortfolioProject(project, mode);
     revalidatePath("/");
     revalidatePath("/admin-dashboard");
+    revalidatePath("/admin-dashboard/registry");
     return { data };
-  } catch { return { error: "The project could not be saved. Please try again." }; }
+  } catch (error) {
+    console.error("[portfolio] Save failed",error);
+    if(error instanceof Error && /^(Project has changed|Reload this project)/.test(error.message)) return {error:error.message};
+    return { error: "The project could not be saved. Please try again." };
+  }
 }
 
 export async function deleteProjectAction(id: unknown) {
@@ -26,6 +31,7 @@ export async function deleteProjectAction(id: unknown) {
     await deletePortfolioProject(id);
     revalidatePath("/");
     revalidatePath("/admin-dashboard");
+    revalidatePath("/admin-dashboard/registry");
     return { success: true };
   } catch { return { error: "The project could not be deleted. Please try again." }; }
 }

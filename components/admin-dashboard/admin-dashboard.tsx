@@ -16,6 +16,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { getImageSrc, type Editor, type Filter, type Project } from "./project-model";
 import { ProjectEditor } from "./project-editor";
 import { AdminLogoutButton } from "./admin-session";
+import { AdminMobileNavigation } from "./admin-navigation";
 import { useImagePreviews } from "./use-image-previews";
 
 const filters = [
@@ -80,10 +81,10 @@ export default function AdminDashboard({ initialProjects }: { initialProjects: P
   return (
     <>
       <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b bg-background/95 px-4 backdrop-blur">
-        <Link href="/admin-dashboard" className="flex min-w-0 items-center gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"><Code2 className="size-5" /></span>
+        <div className="flex min-w-0 items-center gap-2"><AdminMobileNavigation/><Link href="/admin-dashboard" className="flex min-w-0 items-center gap-3">
+          <span className="hidden size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground sm:flex lg:hidden"><Code2 className="size-5" /></span>
           <span className="grid min-w-0 text-left text-sm leading-tight"><span className="truncate font-semibold">Dam Portfolio</span><span className="truncate text-xs text-muted-foreground">Project management</span></span>
-        </Link>
+        </Link></div>
         <div className="flex shrink-0 items-center gap-2">
           <Badge variant="outline" className="hidden sm:inline-flex">Live</Badge>
           <Button nativeButton={false} variant="outline" size="sm" render={<Link href="/" target="_blank" />}><span className="hidden sm:inline">View portfolio</span><span className="sr-only sm:hidden">View portfolio</span><ArrowUpRight /></Button>
@@ -96,7 +97,7 @@ export default function AdminDashboard({ initialProjects }: { initialProjects: P
           <div>
             <p className="mb-1 text-xs font-medium text-muted-foreground">Portfolio / Projects</p>
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Projects</h1>
-            <p className="mt-1 text-sm text-muted-foreground">Manage the work displayed in Proof of Execution.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Manage all projects and their public portfolio visibility.</p>
           </div>
           <Button size="lg" onClick={() => setEditor({ mode: "create" })}><Plus /> Add project</Button>
         </div>

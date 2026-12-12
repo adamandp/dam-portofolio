@@ -17,6 +17,11 @@ try {
     }
     await client.query("INSERT INTO portfolio_migrations (version) VALUES ($1)", ["001-portfolio-projects"]);
   }
+  const registry = await client.query("SELECT 1 FROM portfolio_migrations WHERE version = $1", ["002-relational-registry"]);
+  if (!registry.rowCount) {
+    await client.query(await readFile(new URL("../db/002-relational-registry.sql", import.meta.url), "utf8"));
+    await client.query("INSERT INTO portfolio_migrations (version) VALUES ($1)", ["002-relational-registry"]);
+  }
   const count = await client.query("SELECT count(*)::int AS total FROM portfolio_projects");
   await client.query("COMMIT");
   console.log("Portfolio migration complete; project count:", count.rows[0].total);

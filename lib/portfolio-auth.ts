@@ -13,7 +13,8 @@ type SessionResult = { status: "active" | "password-change"; profile: AdminProfi
 
 export async function accountsRequest(path: string, options: RequestInit = {}) {
   const base = new URL(process.env.ACCOUNTS_SERVICE_URL ?? "https://dam-portofolio-as.vercel.app");
-  if (base.protocol !== "https:" || base.username || base.password || base.search || base.hash) throw new Error("Invalid Accounts Service URL");
+  const isLocalPreview = process.env.PORTFOLIO_PLAYGROUND === "1" && base.origin === "http://127.0.0.1:3738";
+  if ((!isLocalPreview && base.protocol !== "https:") || base.username || base.password || base.search || base.hash) throw new Error("Invalid Accounts Service URL");
   return fetch(base.origin + path, {
     ...options, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(12000),
     headers: { "Content-Type": "application/json", "X-Accounts-CSRF": "1", ...options.headers },

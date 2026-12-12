@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { projectPath,jsonLd } from "../lib/seo.ts";
+import { validatePortfolioProject,validProjectId } from "../lib/portfolio-project-validation.ts";
+import { PROJECTS } from "../utils/static-data.ts";
+test("stable descriptive project URL",()=>{assert.equal(projectPath({id:42,title:"Chat with PDF — Backend"}),"/projects/42-chat-with-pdf-backend");assert.equal(projectPath({id:42,title:"!!!"}),"/projects/42-project");});
+test("JSON-LD safely escapes HTML",()=>{const s=jsonLd({name:"</script>"});assert.ok(!s.includes("<"));assert.equal(JSON.parse(s).name,"</script>");});
+test("project IDs reject unsafe values",()=>{for(const x of [0,-1,1.2,NaN,"1",Number.MAX_SAFE_INTEGER+1])assert.equal(validProjectId(x),false);assert.equal(validProjectId(1),true);});
+const project={...PROJECTS[0],images:[],isPublic:undefined};
+test("new project defaults hidden",()=>assert.equal(validatePortfolioProject(project).isPublic,false));
+test("explicit publication is preserved",()=>assert.equal(validatePortfolioProject({...project,isPublic:true}).isPublic,true));
+test("invalid link rejected",()=>assert.throws(()=>validatePortfolioProject({...project,sourceCodeUrl:"javascript:alert(1)"})));
+test("legacy image path rejected",()=>assert.throws(()=>validatePortfolioProject({...project,images:["/projects/a.png"]})));
+test("unsupported category rejected",()=>assert.throws(()=>validatePortfolioProject({...project,category:"invalid"})));

@@ -22,7 +22,7 @@ export default function AboutSection() {
           >
             <Image
               src="/assets/dam.jpeg"
-              alt="Banner"
+              alt="Adam Ananda Putra"
               width={1000}
               height={1000}
               className="object-cover w-full h-full"
@@ -36,7 +36,7 @@ export default function AboutSection() {
             className="space-y-6 text-lg md:text-xl font-medium"
           >
             <p>
-              I don&apos;t just write code; I solve complex architectural problems.
+              I am Adam Ananda Putra, a fullstack developer in Indonesia. I don&apos;t just write code; I solve complex architectural problems.
               With a profound understanding of both client-side aesthetics and
               server-side mechanics, I deliver end-to-end solutions that drive
               measurable business results.

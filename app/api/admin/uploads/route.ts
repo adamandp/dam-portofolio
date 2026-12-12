@@ -15,7 +15,8 @@ export const dynamic = "force-dynamic";
 
 async function isAdmin(request: NextRequest) {
   const origin = request.headers.get("origin");
-  if (origin && origin !== request.nextUrl.origin) return false;
+  const expectedOrigin = process.env.PORTFOLIO_PLAYGROUND === "1" ? "https://playground.adamandp.com" : request.nextUrl.origin;
+  if (origin && origin !== expectedOrigin) return false;
   return (await getAdminSession()).status === "active";
 }
 
@@ -75,8 +76,9 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: "This image does not belong to the portfolio storage bucket." }, { status: 400 });
     }
 
-    await portfolioStorage.removeObject(portfolioBucket, objectKey);
-    return NextResponse.json({ data: { deleted: true, key: objectKey } });
+    // A shared object can be referenced by both live and preview databases.
+    // Physical deletion belongs to the cross-environment maintenance workflow.
+    return NextResponse.json({ error: "Direct deletion is disabled. Remove the image from the project and save; unreferenced objects are handled by storage maintenance." }, { status: 409 });
   } catch (error) {
     console.error("[portfolio-upload] Delete failed:", error);
     return NextResponse.json({ error: "The image could not be removed from object storage." }, { status: 502 });

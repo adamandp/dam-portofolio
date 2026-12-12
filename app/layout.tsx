@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isIndexableEnvironment, personName, siteDescription, siteTitle, siteUrl } from "@/lib/seo";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../assets/styles/globals.css";
@@ -6,44 +7,16 @@ import "../assets/styles/globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Adam Anandaputra — Fullstack Developer",
-  description:
-    "Fullstack developer specializing in scalable web applications, modern frontend architectures, and high-performance systems. Experienced in React, Next.js, TypeScript, and microservices.",
-
-  keywords: [
-    "Fullstack Developer",
-    "Frontend Engineer",
-    "React Developer",
-    "Next.js",
-    "TypeScript",
-    "Web Developer",
-    "Portfolio",
-  ],
-
-  authors: [{ name: "Adam Anandaputra" }],
-
-  creator: "Adam Anandaputra",
-
-  openGraph: {
-    title: "Adam Anandaputra — Fullstack Developer",
-    description:
-      "Building modern, scalable, and high-performance web applications with clean architecture and strong engineering principles.",
-    // url: "https://your-domain.com",
-    siteName: "Adam Portfolio",
-    locale: "en_US",
-    type: "website",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "Adam Anandaputra — Fullstack Developer",
-    description:
-      "Fullstack developer crafting scalable and high-performance web applications.",
-  },
-
-  icons: {
-    icon: "/favicon.ico",
-  },
+  metadataBase: new URL(siteUrl),
+  title: {default:siteTitle,template:"%s | Adam Ananda Putra"},
+  description:siteDescription,
+  authors:[{name:personName,url:siteUrl}],
+  creator:personName,
+  robots:isIndexableEnvironment()?{index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1}}:{index:false,follow:false},
+  openGraph:{title:siteTitle,description:siteDescription,siteName:"adamandp",url:siteUrl,locale:"en_US",type:"website",images:[{url:"/opengraph-image",width:1200,height:630,alt:siteTitle}]},
+  twitter:{card:"summary_large_image",title:siteTitle,description:siteDescription,images:["/opengraph-image"]},
+  icons:{icon:"/favicon.ico"},
+  ...(process.env.GOOGLE_SITE_VERIFICATION?{verification:{google:process.env.GOOGLE_SITE_VERIFICATION}}:{}),
 };
 
 export default function RootLayout({
