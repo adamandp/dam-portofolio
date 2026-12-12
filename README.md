@@ -109,3 +109,17 @@ _Engineered with ☕ and passion by **Adam Developer**._
 - The release has a temporary legacy read bridge. Stage a production deployment without assigning the domain, verify it, then promote and apply the relational migration with a backup. Admin writes require the relational schema.
 - Submit the production sitemap in Google Search Console, verify ownership, inspect the home page and representative project URLs, and enable Search generative AI visibility where available. Indexing and ranking are not guaranteed.
 - Object storage maintenance: direct deletion is disabled until all environments are checked. Run the read-only storage audit using appropriately scoped storage-read credentials. Never treat a single database as the complete reference set when a bucket is shared.
+
+
+## Centralized visitor analytics
+
+Dashboard: https://grafana.adamandp.com/d/visitor-analytics/visitor-analytics
+
+Browser tracking -> same-origin POST /api/analytics -> authenticated Loki push -> Grafana. Only production public routes are tracked. No backend credentials are exposed to client JavaScript. Browser IDs rotate after 30 days; counts are approximate distinct browsers, not people. Tab sessions expire after 30 minutes of inactivity. Heartbeats are emitted during foreground activity. GPC/DNT and the footer opt-out are respected. Loki currently retains logs according to its existing server policy.
+
+Production-only environment variables:
+- VISITOR_ANALYTICS_APP: dam-portofolio (unique app identifier)
+- VISITOR_ANALYTICS_LOKI_URL: https://loki.adamandp.com/loki/api/v1/push
+- VISITOR_ANALYTICS_AUTHORIZATION: server-only Authorization header, stored as a secret
+
+For another application, reuse the browser event schema and authenticated server endpoint with its own application name and allowed public paths/origin. Dashboard Application filter discovers the new app from Loki. Do not expose the shared authorization header in NEXT_PUBLIC variables. Rate limiting is per server instance and analytics counts are estimates, not billing or security metrics.

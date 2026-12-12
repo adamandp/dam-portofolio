@@ -1,3 +1,4 @@
+import { AnalyticsPrivacy } from "./analytics-privacy";
 import { Code2, Globe, Terminal } from "lucide-react";
 
 export default function Footer() {
@@ -24,6 +25,7 @@ export default function Footer() {
           &copy; {new Date().getFullYear()} Adam Developer.
           <br />
           Engineered with React & Tailwind.
+          <AnalyticsPrivacy />
         </div>
       </div>
     </footer>

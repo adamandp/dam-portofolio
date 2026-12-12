@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { isIndexableEnvironment, personName, siteDescription, siteTitle, siteUrl } from "@/lib/seo";
+import VisitorAnalytics from "@/components/visitor-analytics";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../assets/styles/globals.css";
@@ -38,6 +39,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <VisitorAnalytics />
         </ThemeProvider>
       </body>
     </html>
