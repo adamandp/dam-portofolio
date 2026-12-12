@@ -25,3 +25,10 @@ export function parseVisitorEvent(value:unknown):VisitorEvent|null{
  const active=v.event==="heartbeat"&&typeof v.active_seconds==="number"&&Number.isFinite(v.active_seconds)?Math.max(0,Math.min(60,Math.floor(v.active_seconds))):0;
  return {event:v.event,path:v.path,visitor:v.visitor,session:v.session,source:normalizeSource(v.source),device:v.device,active_seconds:active};
 }
+
+/** Faro custom event attributes use string values. Validate before forwarding. */
+export function parseFaroVisitorEvent(name:unknown, attributes:unknown):VisitorEvent|null {
+ if(!attributes||typeof attributes!=="object")return null;
+ const attrs=attributes as Record<string,unknown>;
+ return parseVisitorEvent({...attrs,event:name,active_seconds:typeof attrs.active_seconds==="string"?Number(attrs.active_seconds):attrs.active_seconds});
+}

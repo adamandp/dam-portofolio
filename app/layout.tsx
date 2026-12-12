@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { isIndexableEnvironment, personName, siteDescription, siteTitle, siteUrl } from "@/lib/seo";
-import VisitorAnalytics from "@/components/visitor-analytics";
 import FaroMonitoring from "@/components/faro-monitoring";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -40,7 +39,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
-          <VisitorAnalytics />
           <FaroMonitoring />
         </ThemeProvider>
       </body>

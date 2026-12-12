@@ -115,14 +115,4 @@ _Engineered with ☕ and passion by **Adam Developer**._
 
 Dashboard: https://grafana.adamandp.com/d/visitor-analytics/visitor-analytics
 
-Browser tracking -> same-origin POST /api/analytics -> authenticated Loki push -> Grafana. Only production public routes are tracked. No backend credentials are exposed to client JavaScript. Browser IDs rotate after 30 days; counts are approximate distinct browsers, not people. Tab sessions expire after 30 minutes of inactivity. Heartbeats are emitted during foreground activity. GPC/DNT and the footer opt-out are respected. Loki currently retains logs according to its existing server policy.
-
-Production-only environment variables:
-- VISITOR_ANALYTICS_APP: dam-portofolio (unique app identifier)
-- VISITOR_ANALYTICS_LOKI_URL: https://loki.adamandp.com/loki/api/v1/push
-- VISITOR_ANALYTICS_AUTHORIZATION: server-only Authorization header, stored as a secret
-
-For another application, reuse the browser event schema and authenticated server endpoint with its own application name and allowed public paths/origin. Dashboard Application filter discovers the new app from Loki. Do not expose the shared authorization header in NEXT_PUBLIC variables. Rate limiting is per server instance and analytics counts are estimates, not billing or security metrics.
-
-### Frontend monitoring (Faro)
-Production enables the Faro SDK with `NEXT_PUBLIC_FARO_ENABLED=true`. Only public pages on the canonical portfolio domains send telemetry to `https://alloy.adamandp.com/collect`. Faro collects numeric Web Vitals and redacted error types; it does not collect raw errors, stack traces, console logs, user identity, or full query strings. Existing privacy preferences, DNT and GPC are checked before sending. Visitor counts and sessions remain in the existing Visitor Analytics pipeline; Faro signals use a separate Loki stream. Keep the flag disabled in development and preview.
+Browser telemetry uses one Faro SDK and one transport: browser → Cloudflare/Nginx → Alloy → Loki → Grafana. Production enables it with `NEXT_PUBLIC_FARO_ENABLED=true`. Only canonical public pages are tracked. Custom page_view and heartbeat events retain the existing browser ID (30-day expiry), tab session (30-minute inactivity), normalized referrer category and viewport device class. Alloy validates and normalizes visitor events into the historical JSON log schema so existing dashboard queries continue to work. Country is unknown for new direct Faro events because the previous Vercel geolocation header is no longer available. Web Vitals and redacted error types use the same SDK and transport, with separate log records. DNT/GPC and footer opt-out are respected. No raw referrer URLs, account data, full error text or stack traces are sent in telemetry events. Preview and development remain disabled. The previous /api/analytics transport and server-only VISITOR_ANALYTICS_* settings are no longer needed.
