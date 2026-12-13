@@ -6,7 +6,7 @@ import { cache } from "react";
 const REQUIRED_ROLE = "ADMIN_DASHBOARD";
 const ACCESS_COOKIE = "portfolio_access";
 const REFRESH_COOKIE = "portfolio_refresh";
-const cookieOptions = { httpOnly: true, secure: true, sameSite: "lax" as const, path: "/" };
+const cookieOptions = { httpOnly: true, secure: process.env.PORTFOLIO_INSECURE_HTTP_PREVIEW !== "1", sameSite: "lax" as const, path: "/" };
 
 export type AdminProfile = { id: string; username: string | null; mustChangePassword: boolean };
 type SessionResult = { status: "active" | "password-change"; profile: AdminProfile } | { status: "unauthorized" | "unavailable" };

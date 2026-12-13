@@ -58,7 +58,7 @@ export function RegistryMap({projects,registry,onSelect}:{projects:Project[];reg
   const marker=useId();
   const [focused,setFocused]=useState<number|null>(null);
   const grouped=new Set(registry.groups.flatMap(g=>g.projectIds));
-  const groups:ProjectGroup[]=[...registry.groups,{id:0,name:"Ungrouped projects",description:"",type:"product" as const,projectIds:projects.filter(p=>!grouped.has(p.id)).map(p=>p.id)}].filter(g=>g.id!==0||g.projectIds.length);
+  const groups:ProjectGroup[]=[...registry.groups,{id:0,name:"Ungrouped projects",description:"",type:"product" as const,baseUrl:"",projectPaths:{},projectIds:projects.filter(p=>!grouped.has(p.id)).map(p=>p.id)}].filter(g=>g.id!==0||g.projectIds.length);
   const byId=new Map(projects.map(p=>[p.id,p]));
   let nextY=18;
   const nodes=new Map<number,GraphNode>();

@@ -45,6 +45,8 @@ export function validatePortfolioProject(input: unknown): Project {
     challenges: boundedText(p.challenges, 20000), tech: p.tech.map((v) => boundedText(v, 120, true)),
     images: p.images.map(imagePath), sourceCodeUrl: webUrl(p.sourceCodeUrl),
     deploymentUrL: p.deploymentUrL ? webUrl(p.deploymentUrL) : undefined,
+    showSourceCodeUrl: p.showSourceCodeUrl !== false,
+    showDeploymentUrl: p.showDeploymentUrl !== false,
     color: boundedText(p.color, 100, true), darkColor: boundedText(p.darkColor, 100, true),
     textColor: boundedText(p.textColor, 100, true), darkTextColor: boundedText(p.darkTextColor, 100, true),
   };

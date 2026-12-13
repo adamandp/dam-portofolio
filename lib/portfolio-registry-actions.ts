@@ -11,8 +11,15 @@ export async function saveGroupAction(input:unknown) {
   if(!await authorized()) return {error:"Your session has expired."};
   if(!input || typeof input!=="object") return {error:"Invalid group."};
   const g=input as Partial<ProjectGroup>;
-  if((g.id!==undefined && !validProjectId(g.id)) || typeof g.name!=="string" || !g.name.trim() || g.name.length>200 || typeof g.description!=="string" || g.description.length>2000 || (g.type!=="product" && g.type!=="shared") || !Array.isArray(g.projectIds) || g.projectIds.length>500 || !g.projectIds.every(validProjectId)) return {error:"Invalid group information."};
-  try {await saveGroup({id:g.id,name:g.name.trim(),description:g.description.trim(),type:g.type,projectIds:[...new Set(g.projectIds)]});return await updated();}
+  const baseUrl=typeof g.baseUrl==="string"?g.baseUrl.trim().replace(/\/$/,""):"";
+  let validBaseUrl=baseUrl==="";
+  if(baseUrl){try{const u=new URL(baseUrl);validBaseUrl=(u.protocol==="https:"||u.protocol==="http:")&&!u.username&&!u.password&&u.pathname==="/"&&!u.search&&!u.hash;}catch{validBaseUrl=false;}}
+  const paths=g.projectPaths && typeof g.projectPaths==="object" ? g.projectPaths as Record<string,unknown> : {};
+  const validPath=(value:unknown)=>typeof value==="string"&&value.length<=500&&(value===""||(value.startsWith("/")&&!value.startsWith("//")&&!/[\s?#]/.test(value)));
+  if((g.id!==undefined && !validProjectId(g.id)) || typeof g.name!=="string" || !g.name.trim() || g.name.length>200 || typeof g.description!=="string" || g.description.length>2000 || (g.type!=="product" && g.type!=="shared") || !validBaseUrl || !Array.isArray(g.projectIds) || g.projectIds.length>500 || !g.projectIds.every(validProjectId) || !g.projectIds.every(id=>validPath(paths[String(id)]??""))) return {error:"Invalid group information. Check the base URL and project paths."};
+  const projectPaths:Record<string,string>={};
+  for(const projectId of g.projectIds){const path=paths[String(projectId)];projectPaths[String(projectId)]=typeof path==="string"?path:"";}
+  try {await saveGroup({id:g.id,name:g.name.trim(),description:g.description.trim(),type:g.type,baseUrl,projectIds:[...new Set(g.projectIds)],projectPaths});return await updated();}
   catch {return {error:"Unable to save group. Check the name and project membership."};}
 }
 export async function deleteGroupAction(id:unknown) {

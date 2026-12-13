@@ -15,13 +15,15 @@ interface PROJECTS_INTERFACE {
   images: string[];
   deploymentUrL?: string;
   sourceCodeUrl: string;
+  showSourceCodeUrl?: boolean;
+  showDeploymentUrl?: boolean;
 }
 
 const PROJECTS: PROJECTS_INTERFACE[] = [
   {
     id: 6,
     category: "frontend",
-    title: "Chat with PDF — Frontend",
+    title: "Chat with PDF",
     shortDesc:
       "Interactive PDF workspace with document uploads, previews, and streaming chat.",
     fullDesc:
@@ -55,7 +57,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
   {
     id: 7,
     category: "backend",
-    title: "Chat with PDF — Backend",
+    title: "Chat with PDF",
     shortDesc:
       "PDF processing and streaming chat API with background jobs and vector storage.",
     fullDesc:
@@ -130,7 +132,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
   {
     id: 8,
     category: "backend",
-    title: "Creamy Cream — Backend",
+    title: "Creamy Cream",
     shortDesc:
       "E-commerce API for product catalogs, carts, orders, and promotions.",
     fullDesc:
@@ -256,7 +258,7 @@ const PROJECTS: PROJECTS_INTERFACE[] = [
   {
     id: 9,
     category: "backend",
-    title: "Neural Classifier — Backend",
+    title: "Neural Classifier",
     shortDesc:
       "EEG signal processing and machine learning inference API.",
     fullDesc:

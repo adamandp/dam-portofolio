@@ -113,6 +113,6 @@ _Engineered with ☕ and passion by **Adam Developer**._
 
 ## Centralized visitor analytics
 
-Dashboard: https://grafana.adamandp.com/d/visitor-analytics/visitor-analytics
+Dashboard: https://grafana.adamandp.com/d/visitor-analytics/portfolio-analytics
 
 Browser telemetry uses one Faro SDK and one transport: browser → Cloudflare/Nginx → Alloy → Loki → Grafana. Production enables it with `NEXT_PUBLIC_FARO_ENABLED=true`. Only canonical public pages are tracked. Custom page_view and heartbeat events retain the existing browser ID (30-day expiry), tab session (30-minute inactivity), normalized referrer category and viewport device class. Alloy validates and normalizes visitor events into the historical JSON log schema so existing dashboard queries continue to work. Country is unknown for new direct Faro events because the previous Vercel geolocation header is no longer available. Web Vitals and redacted error types use the same SDK and transport, with separate log records. DNT/GPC and footer opt-out are respected. No raw referrer URLs, account data, full error text or stack traces are sent in telemetry events. Preview and development remain disabled. The previous /api/analytics transport and server-only VISITOR_ANALYTICS_* settings are no longer needed.

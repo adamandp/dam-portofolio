@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 async function isAdmin(request: NextRequest) {
   const origin = request.headers.get("origin");
-  const expectedOrigin = process.env.PORTFOLIO_PLAYGROUND === "1" ? "https://playground.adamandp.com" : request.nextUrl.origin;
+  const expectedOrigin = request.nextUrl.origin;
   if (origin && origin !== expectedOrigin) return false;
   return (await getAdminSession()).status === "active";
 }

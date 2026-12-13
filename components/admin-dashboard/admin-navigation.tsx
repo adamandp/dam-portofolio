@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const links = [
-  { href: "/admin-dashboard", label: "Project Overview", Icon: FolderKanban },
+  { href: "/admin-dashboard", label: "Project Gallery", Icon: FolderKanban },
   { href: "/admin-dashboard/registry", label: "Project Registry", Icon: Network },
 ];
 

@@ -31,17 +31,13 @@ export default function Navbar() {
     };
   }, [isMenuOpen]);
 
-  if (!mounted) return null;
-
   return (
     <div>
       <nav
         className={`fixed top-0 w-full z-40 border-b-4 border-black dark:border-white bg-[#FDFBF7] dark:bg-zinc-950 transition-colors duration-300`}
       >
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
+          <div
             className="text-2xl font-black uppercase tracking-tighter flex items-center gap-2"
           >
             <Terminal size={28} />
@@ -49,41 +45,36 @@ export default function Navbar() {
               Dam<span className="text-yellow-500 dark:text-lime-400">.</span>
               Dev
             </div>
-          </motion.div>
+          </div>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link, i) => (
-              <motion.a
+            {navLinks.map((link) => (
+              <a
                 key={link}
                 href={`#${link.toLowerCase()}`}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
                 className="font-bold uppercase tracking-wide hover:text-yellow-500 dark:hover:text-lime-400 transition-colors relative group"
               >
                 {link}
                 <span className="absolute -bottom-2 left-0 w-0 h-1 bg-black dark:bg-white group-hover:w-full transition-all duration-300"></span>
-              </motion.a>
+              </a>
             ))}
-            <motion.button
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
+            <button
               onClick={toggleTheme}
               className={`p-2 bg-white dark:bg-zinc-800 rounded-none brutal-border brutal-shadow active:shadow-[1px_1px_0px_0px] dark:active:shadow-[1px_1px_0px_0px] active:translate-x-1 active:translate-y-1`}
             >
-              {resolvedTheme === "dark" ? (
+              {mounted && resolvedTheme === "dark" ? (
                 <Sun size={20} />
               ) : (
                 <Moon size={20} />
               )}
-            </motion.button>
+            </button>
           </div>
 
           {/* Mobile Menu Toggle */}
           <div className="md:hidden flex items-center space-x-4">
             <button onClick={toggleTheme} className="p-2">
-              {resolvedTheme === "dark" ? (
+              {mounted && resolvedTheme === "dark" ? (
                 <Sun size={24} />
               ) : (
                 <Moon size={24} />

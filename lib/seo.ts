@@ -1,7 +1,7 @@
 export const siteUrl = "https://adamandp.com";
 export const personName = "Adam Ananda Putra";
-export const siteTitle = "Adam Ananda Putra | Fullstack Developer";
-export const siteDescription = "Adam Ananda Putra (adamandp), a fullstack developer in Indonesia. Explore web applications, APIs, AI-powered projects, and software architecture.";
+export const siteTitle = "Dam.Dev | Fullstack Developer";
+export const siteDescription = "Fullstack developer portfolio featuring web applications, APIs, AI-powered projects, and software architecture.";
 export function isIndexableEnvironment() {
   return process.env.PORTFOLIO_PLAYGROUND !== "1" && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
 }

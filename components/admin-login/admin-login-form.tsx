@@ -60,9 +60,19 @@ export function AdminLoginForm({ restore, mustChangePassword }: { restore: boole
           {!mustChangePassword && <div className="grid gap-2"><Label htmlFor="username">Username</Label><Input id="username" name="username" autoComplete="username" required maxLength={50} className="h-11 px-3 text-base md:text-sm" /></div>}
           <div className="grid gap-2">
             <Label htmlFor="password">{mustChangePassword ? "Current password" : "Password"}</Label>
-            <div className="relative">
-              <Input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required className="h-11 px-3 pr-11 text-base md:text-sm" />
-              <Button type="button" variant="ghost" size="icon" aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-1.5 top-1/2 -translate-y-1/2" onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff /> : <Eye />}</Button>
+            <div className="relative isolate w-full">
+              <Input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required className="h-11 w-full px-3 pr-11 text-base md:text-sm" />
+              <button
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                aria-controls="password"
+                title={showPassword ? "Hide password" : "Show password"}
+                className="absolute inset-y-0 right-1.5 z-10 flex w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                onClick={() => setShowPassword((visible) => !visible)}
+              >
+                {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
+              </button>
             </div>
           </div>
           {mustChangePassword && <>

@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {default:siteTitle,template:"%s | Adam Ananda Putra"},
+  title: {default:siteTitle,template:"%s | Dam.Dev"},
   description:siteDescription,
   authors:[{name:personName,url:siteUrl}],
   creator:personName,

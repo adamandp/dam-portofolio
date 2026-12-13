@@ -237,7 +237,7 @@ export default function ProjectModal({
               </section>
 
               <div className="pt-6 border-t-4 border-black dark:border-zinc-700 flex flex-wrap gap-4">
-                {selectedProject.deploymentUrL && (
+                {selectedProject.showDeploymentUrl !== false && selectedProject.deploymentUrL && (
                   <button
                     className={`${selectedProject.color} ${selectedProject.darkColor} ${selectedProject.textColor} ${selectedProject.darkTextColor} flex items-center gap-2 font-bold py-3 px-6 brutal-border shadow-[4px_4px_0_0_#000] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all`}
                     onClick={() =>
@@ -247,12 +247,12 @@ export default function ProjectModal({
                     View Live Deployment <Globe size={20} />
                   </button>
                 )}
-                <button
+                {selectedProject.showSourceCodeUrl !== false && selectedProject.sourceCodeUrl && <button
                   className="bg-white dark:bg-zinc-800 flex items-center gap-2 font-bold py-3 px-6 brutal-border shadow-[4px_4px_0_0_#000] dark:shadow-[4px_4px_0_0_#FFF] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
-                  onClick={() => window.open(selectedProject.sourceCodeUrl)}
+                  onClick={() => window.open(selectedProject.sourceCodeUrl, "_blank", "noopener,noreferrer")}
                 >
                   Examine Source <Terminal size={20} />
-                </button>
+                </button>}
               </div>
             </div>
           </motion.div>

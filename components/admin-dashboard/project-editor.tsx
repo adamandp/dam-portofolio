@@ -14,7 +14,7 @@ import { ImageGalleryEditor } from "./image-gallery-editor";
 import { createProjectDraft, hasDraftChanges, parseTechnologies, toProject, type Editor, type Project, type ProjectDraft } from "./project-model";
 
 function EditorSeparator() {
-  return <div role="separator" className="my-5 h-px w-full bg-border sm:my-6" />;
+  return <div role="separator" className="my-6 h-px w-full bg-border sm:my-7" />;
 }
 
 export function ProjectEditor({
@@ -176,11 +176,19 @@ export function ProjectEditor({
                 <p className="mt-1 text-xs text-muted-foreground">Add the repository and live version visitors can open.</p>
               </div>
               <div className="grid gap-3 md:grid-cols-2">
-                <div className="min-w-0">
-                  <InlineEditableCard className="h-full" maxLines={2} label="Source code URL" value={sourceCodeUrl} onSave={(value) => updateField("sourceCodeUrl", value)} placeholder="https://github.com/..." multiline={false} forceEditing={isCreate} />
+                <div className="min-w-0 rounded-xl border border-border/80 bg-card p-4">
+                  <InlineEditableCard className="!h-auto !rounded-none !border-0 !bg-transparent !p-0 !shadow-none hover:!bg-transparent" maxLines={2} label="Source code URL" value={sourceCodeUrl} onSave={(value) => updateField("sourceCodeUrl", value)} placeholder="https://github.com/..." multiline={false} forceEditing={isCreate} />
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t pt-3">
+                    <div className="min-w-0"><Label htmlFor="project-show-source-url" className="cursor-pointer text-xs font-medium">Show on portfolio</Label><p className="mt-0.5 text-xs text-muted-foreground">Source code link</p></div>
+                    <button id="project-show-source-url" type="button" role="switch" aria-checked={draft.showSourceCodeUrl} aria-label="Show source code URL on portfolio" onClick={() => updateField("showSourceCodeUrl", !draft.showSourceCodeUrl)} className={"relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 " + (draft.showSourceCodeUrl ? "bg-primary" : "bg-muted-foreground/35")}><span className={"absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow-sm transition-transform " + (draft.showSourceCodeUrl ? "translate-x-5" : "translate-x-0")} /></button>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <InlineEditableCard className="h-full" maxLines={2} label="Live demo URL" value={deploymentUrl} onSave={(value) => updateField("deploymentUrl", value)} placeholder="https://..." multiline={false} forceEditing={isCreate} />
+                <div className="min-w-0 rounded-xl border border-border/80 bg-card p-4">
+                  <InlineEditableCard className="!h-auto !rounded-none !border-0 !bg-transparent !p-0 !shadow-none hover:!bg-transparent" maxLines={2} label="Live demo URL" value={deploymentUrl} onSave={(value) => updateField("deploymentUrl", value)} placeholder="https://..." multiline={false} forceEditing={isCreate} />
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t pt-3">
+                    <div className="min-w-0"><Label htmlFor="project-show-deployment-url" className="cursor-pointer text-xs font-medium">Show on portfolio</Label><p className="mt-0.5 text-xs text-muted-foreground">Live demo link</p></div>
+                    <button id="project-show-deployment-url" type="button" role="switch" aria-checked={draft.showDeploymentUrl} aria-label="Show live demo URL on portfolio" onClick={() => updateField("showDeploymentUrl", !draft.showDeploymentUrl)} className={"relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 " + (draft.showDeploymentUrl ? "bg-primary" : "bg-muted-foreground/35")}><span className={"absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow-sm transition-transform " + (draft.showDeploymentUrl ? "translate-x-5" : "translate-x-0")} /></button>
+                  </div>
                 </div>
               </div>
             </section>

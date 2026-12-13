@@ -22,6 +22,16 @@ try {
     await client.query(await readFile(new URL("../db/002-relational-registry.sql", import.meta.url), "utf8"));
     await client.query("INSERT INTO portfolio_migrations (version) VALUES ($1)", ["002-relational-registry"]);
   }
+  const links = await client.query("SELECT 1 FROM portfolio_migrations WHERE version = $1", ["003-project-link-visibility"]);
+  if (!links.rowCount) {
+    await client.query(await readFile(new URL("../db/003-project-link-visibility.sql", import.meta.url), "utf8"));
+    await client.query("INSERT INTO portfolio_migrations (version) VALUES ($1)", ["003-project-link-visibility"]);
+  }
+  const groupUrls = await client.query("SELECT 1 FROM portfolio_migrations WHERE version = $1", ["004-project-group-base-url-path"]);
+  if (!groupUrls.rowCount) {
+    await client.query(await readFile(new URL("../db/004-project-group-base-url-path.sql", import.meta.url), "utf8"));
+    await client.query("INSERT INTO portfolio_migrations (version) VALUES ($1)", ["004-project-group-base-url-path"]);
+  }
   const count = await client.query("SELECT count(*)::int AS total FROM portfolio_projects");
   await client.query("COMMIT");
   console.log("Portfolio migration complete; project count:", count.rows[0].total);

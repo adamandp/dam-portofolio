@@ -25,6 +25,7 @@ export default function AboutSection() {
               alt="Adam Ananda Putra"
               width={1000}
               height={1000}
+              sizes="(max-width: 480px) calc(100vw - 48px), 448px"
               className="object-cover w-full h-full"
             />
           </motion.div>
@@ -36,7 +37,7 @@ export default function AboutSection() {
             className="space-y-6 text-lg md:text-xl font-medium"
           >
             <p>
-              I am Adam Ananda Putra, a fullstack developer in Indonesia. I don&apos;t just write code; I solve complex architectural problems.
+              I am a fullstack developer in Indonesia. I don&apos;t just write code; I solve complex architectural problems.
               With a profound understanding of both client-side aesthetics and
               server-side mechanics, I deliver end-to-end solutions that drive
               measurable business results.

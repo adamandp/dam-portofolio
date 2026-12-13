@@ -3,10 +3,10 @@
 import type { PROJECTS_INTERFACE } from "@/utils/static-data";
 import { ArrowRight, Briefcase, Monitor, Server } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { projectPath } from "@/lib/seo";
+import { canOptimizePortfolioImage } from "@/lib/portfolio-image";
 import { useEffect, useState } from "react";
-import ProjectModal from "./project-modal";
+import { lazy, Suspense } from "react";
+const ProjectModal = lazy(() => import("./project-modal"));
 
 interface ProjectContainerProps {
   projects: PROJECTS_INTERFACE[];
@@ -49,7 +49,7 @@ function ProjectCard({
             src={/^https:\/\//i.test(project.images[0]) || project.images[0].startsWith("/") ? project.images[0] : "/" + project.images[0]}
             alt={project.title}
             fill
-            unoptimized
+            unoptimized={!canOptimizePortfolioImage(project.images[0])}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-contain transition-transform duration-300 group-hover:scale-[1.025]"
           />
@@ -125,7 +125,7 @@ function ProjectContainer({ projects: allProjects, setSelectedProject }: Project
                 </header>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                   {projects.map((project) => (
-                    <div key={project.id} className="flex min-w-0 flex-col gap-3"><div className="flex-1"><ProjectCard project={project} onSelect={setSelectedProject} /></div><Link href={projectPath(project)} className="self-start text-sm font-semibold underline underline-offset-4">Read full project details</Link></div>
+                    <div key={project.id} className="min-w-0"><ProjectCard project={project} onSelect={setSelectedProject} /></div>
                   ))}
                 </div>
               </section>
@@ -156,10 +156,10 @@ export default function ProjectSection({ projects }: { projects: PROJECTS_INTERF
   return (
     <>
       <ProjectContainer projects={projects} setSelectedProject={setSelectedProject} />
-      <ProjectModal key={selectedProject?.id ?? "closed"}
+      {selectedProject && <Suspense fallback={<div role="status" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black/60 text-white">Loading project… <button type="button" onClick={()=>setSelectedProject(null)} className="rounded border px-4 py-2">Cancel</button></div>}><ProjectModal key={selectedProject.id}
         selectedProject={selectedProject}
         setSelectedProject={setSelectedProject}
-      />
+      /></Suspense>}
     </>
   );
 }

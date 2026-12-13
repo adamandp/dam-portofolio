@@ -1,8 +1,5 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
 import GithubIcon from "@/components/icons/github";
-import { motion } from "motion/react";
 
 export default function HeroSection() {
   return (
@@ -15,12 +12,11 @@ export default function HeroSection() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 flex flex-col justify-center  relative ">
-        <motion.div className="max-w-4xl z-10">
+        <div className="max-w-4xl z-10">
           <div className="inline-block mb-6 px-4 py-2 border-2 border-black dark:border-white font-bold bg-[#FF90E8] dark:bg-[#FF90E8] text-black dark:text-black shadow-[4px_4px_0px_0px_black] dark:shadow-[4px_4px_0px_0px_white] -rotate-3 text-c-5">
             STATUS: ACCEPTING NEW CHALLENGES
           </div>
 
-          <p className="mb-4 text-base font-bold">Adam Ananda Putra · Fullstack Developer</p>
           <h1 className="text-c-16 sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[1.1] tracking-tighter uppercase mb-8">
             build
             <br />
@@ -54,18 +50,16 @@ export default function HeroSection() {
               Steal My Code
             </a>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          animate={{ y: [0, 12, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-          className="hidden xl:flex absolute right-10 top-1/2 -translate-y-1/2 flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity z-20"
+        <div
+          className="hidden xl:flex absolute right-10 top-1/2 -translate-y-1/2 flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity z-20 motion-safe:animate-[hero-scroll_1.8s_ease-in-out_infinite]"
         >
           <span className="font-bold uppercase tracking-widest text-xs rotate-90 mb-6">
             Scroll
           </span>
           <div className="w-0.5 h-16 bg-black dark:bg-white"></div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
