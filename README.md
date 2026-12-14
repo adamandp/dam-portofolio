@@ -78,7 +78,7 @@ Application source code lives in `src/`. The repository uses a **domain-oriented
 
 The Next.js App Router stays responsible for routing and page composition. UI belongs in `components/`; server-side integrations and application services belong in `lib/`; cross-feature hooks belong in `hooks/`.
 
-**Repository-specific rule:** The shared [Web Engineering Standard](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/WEB_STANDARD.md) contains generic architecture examples, including a possible src/features/ layout. DAM Portfolio intentionally uses domain folders under src/components/ instead. Follow the [project rules](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/rules/README.md) for actual folder placement.
+**Repository-specific rule:** The shared [Web Engineering Standard](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/WEB_STANDARD.md) contains generic architecture examples, including a possible `src/features/` layout. DAM Portfolio intentionally uses domain folders under `src/components/` instead. Follow the [project rules](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/rules/README.md) for actual folder placement.
 
 ### Repository Structure
 
