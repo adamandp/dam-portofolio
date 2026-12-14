@@ -78,7 +78,7 @@ Application source code lives in `src/`. The repository uses a **domain-oriented
 
 The Next.js App Router stays responsible for routing and page composition. UI belongs in `components/`; server-side integrations and application services belong in `lib/`; cross-feature hooks belong in `hooks/`.
 
-**Repository-specific rule:** `WEB_STANDARD.md` contains generic architecture examples, including a possible `src/features/` layout. DAM Portfolio intentionally uses domain folders under `src/components/` instead. Follow [the project rules](./docs/rules/README.md) for actual folder placement; use `WEB_STANDARD.md` for broader engineering, security, TypeScript, React, and testing standards.
+**Repository-specific rule:** The shared [Web Engineering Standard](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/WEB_STANDARD.md) contains generic architecture examples, including a possible src/features/ layout. DAM Portfolio intentionally uses domain folders under src/components/ instead. Follow the [project rules](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/rules/README.md) for actual folder placement.
 
 ### Repository Structure
 
@@ -132,8 +132,6 @@ dam-portofolio/
 │   ├── styles/                      # Global styles and design tokens
 │   └── utils/                       # Shared pure utilities and seed data
 ├── db/                              # Ordered SQL migrations
-├── docs/                            # Project documentation and rules
-│   └── rules/                       # Repository-specific architecture rules
 ├── public/                          # Public static assets
 ├── scripts/                         # Database and storage maintenance scripts
 ├── tests/                           # Automated tests
@@ -145,7 +143,6 @@ dam-portofolio/
 ├── prettier.config.mjs
 ├── eslint.config.mjs
 ├── tsconfig.json
-├── WEB_STANDARD.md                  # Reusable web engineering standard
 └── README.md
 ```
 
@@ -153,12 +150,12 @@ The tree describes the current source ownership. Add new folders only when there
 
 ## Project Rules
 
-Detailed repository-specific rules live in [docs/rules/](./docs/rules/README.md).
+Detailed repository-specific rules are maintained in the central [DAM Portfolio documentation](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/README.md).
 
-- [Folder structure](./docs/rules/folder-structure.md): where routes, components, hooks, services, and shared files belong.
-- [Component boundaries](./docs/rules/component-boundaries.md): one component per file, props types, helper extraction, hooks, and file-size guidance.
-- [Naming and imports](./docs/rules/naming-and-imports.md): naming conventions, source imports, and good/bad structure examples.
-- [Click outside & unsaved changes](./docs/rules/click-outside-and-unsaved-changes.md): dismissal behavior, dirty state, confirmation, and English error messages.
+- [Folder structure](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/rules/folder-structure.md): where routes, components, hooks, services, and shared files belong.
+- [Component boundaries](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/rules/component-boundaries.md): one component per file, props types, helper extraction, hooks, and file-size guidance.
+- [Naming and imports](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/rules/naming-and-imports.md): naming conventions, source imports, and good/bad structure examples.
+- [Click outside & unsaved changes](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/rules/click-outside-and-unsaved-changes.md): dismissal behavior, dirty state, confirmation, and English error messages.
 
 Read these rules before adding, moving, or refactoring application files. They define DAM Portfolio's actual domain-oriented structure and take precedence over generic folder examples in the shared engineering standard.
 
@@ -243,7 +240,7 @@ It requires database and object-storage read credentials. Review the report befo
 
 ## Development Standards
 
-The detailed engineering rules are maintained in [WEB_STANDARD.md](./WEB_STANDARD.md). That document covers TypeScript, React and Next.js, component boundaries, APIs, security, accessibility, testing, formatting, and delivery.
+The detailed engineering rules are maintained in the central [Web Engineering Standard](https://github.com/adamandp/docs/blob/main/projects/dam-portofolio/WEB_STANDARD.md). That document covers TypeScript, React and Next.js, component boundaries, APIs, security, accessibility, testing, formatting, and delivery.
 
 ### Formatting
 
