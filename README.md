@@ -1,118 +1,339 @@
-# DAM.DEV — Professional Portfolio
+# DAM.DEV — Personal Developer Portfolio
 
-[![Deployment](https://img.shields.io/badge/Deployment-Vercel-black?style=for-the-badge&logo=vercel)](https://dam-portofolio.vercel.app/)
-[![Tech Stack](https://img.shields.io/badge/Stack-Next.js%2016%20|%20React%2019-blue?style=for-the-badge&logo=next.js)](https://github.com/adamandp/dam-portofolio)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![Production](https://img.shields.io/badge/production-adamandp.com-black?style=flat-square&logo=vercel)](https://adamandp.com)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
 
-A high-performance, aesthetically "unfair" developer portfolio built with a focus on modern architectural patterns, fluid animations, and confident design. This project showcases my capability in engineering scalable web applications and sophisticated UI/UX.
+A personal developer portfolio and project management platform. The public website presents my profile and work; a protected admin application manages project content, visibility, images, and project relationships.
 
-## 🚀 Features
+- **Production:** [https://adamandp.com](https://adamandp.com)
+- **Repository:** [adamandp/dam-portofolio](https://github.com/adamandp/dam-portofolio)
 
-- **Neo-Brutalist & Glassmorphism UI**: High-contrast, bold aesthetics with a sophisticated dark-mode grid layout.
-- **Fluid Animations**: Powered by **Motion** (Framer Motion) for seamless transitions and interactive elements.
-- **Next.js 16 + React 19**: Utilizing the latest experimental and stable features for maximum performance.
-- **Responsive Architecture**: Fully optimized for mobile, tablet, and desktop viewing.
-- **Dynamic Skills & Projects**: Showcasing a specialized arsenal in Frontend (React, Vue, Next.js) and Backend (Node.js, NestJS, Prisma).
-- **Interactive Analytics Dashboard**: Demonstration of complex data visualization (as seen in the "Shop Control" project).
+## Contents
 
-## 🛠 Technical Arsenal
+- [Features](#features)
+- [Technology](#technology)
+- [Architecture](#architecture)
+- [Project Rules](#project-rules)
+- [Getting Started](#getting-started)
+- [Environment Variables](#environment-variables)
+- [Database](#database)
+- [Development Standards](#development-standards)
+- [Verification](#verification)
+- [Deployment](#deployment)
+- [Visitor Analytics](#visitor-analytics)
 
-- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
-- **Library**: [React 19](https://react.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) & [Shadcn UI](https://ui.shadcn.com/)
-- **Animations**: [Motion](https://motion.dev/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Type Safety**: TypeScript
+## Features
 
-## 📁 Project Structure
+### Public Portfolio
+
+- Responsive personal portfolio with profile, skills, projects, and contact sections.
+- Project listing backed by PostgreSQL.
+- Dedicated project detail routes with metadata and structured data.
+- Project images served from S3-compatible object storage.
+- Light and dark themes.
+- Search-engine metadata, sitemap, robots rules, and Open Graph images.
+
+### Admin Application
+
+- Protected admin login integrated with the Accounts Service.
+- Project library for creating, editing, publishing, unpublishing, and organizing projects.
+- Project image upload and gallery management.
+- Project registry for grouping applications and services.
+- Dependency relationships between registered projects.
+- Group-level base URLs and project-specific base paths.
+- Responsive admin dashboard and editor.
+
+### Platform
+
+- PostgreSQL for project and registry data.
+- S3-compatible object storage for project images.
+- Privacy-aware browser analytics through Grafana Faro.
+- Docker support using the Next.js standalone output.
+- Automated formatting, linting, type checking, and tests.
+
+## Technology
+
+| Area              | Technology                              |
+| ----------------- | --------------------------------------- |
+| Framework         | Next.js 16 App Router                   |
+| UI                | React 19, TypeScript                    |
+| Styling           | Tailwind CSS 4                          |
+| UI primitives     | Base UI and project-owned components    |
+| Animation         | Motion                                  |
+| Icons             | Lucide React                            |
+| Theme             | next-themes                             |
+| Database          | PostgreSQL through `pg`                 |
+| Object storage    | S3-compatible storage through MinIO SDK |
+| Authentication    | External Accounts Service               |
+| Browser telemetry | Grafana Faro Web SDK                    |
+| Package manager   | pnpm                                    |
+| Formatting        | Prettier                                |
+| Linting           | ESLint                                  |
+
+## Architecture
+
+Application source code lives in `src/`. The repository uses a **domain-oriented component structure**: components are grouped by the part of the product they belong to, then organized by their responsibility.
+
+The Next.js App Router stays responsible for routing and page composition. UI belongs in `components/`; server-side integrations and application services belong in `lib/`; cross-feature hooks belong in `hooks/`.
+
+**Repository-specific rule:** `WEB_STANDARD.md` contains generic architecture examples, including a possible `src/features/` layout. DAM Portfolio intentionally uses domain folders under `src/components/` instead. Follow [the project rules](./docs/rules/README.md) for actual folder placement; use `WEB_STANDARD.md` for broader engineering, security, TypeScript, React, and testing standards.
+
+### Repository Structure
 
 ```text
-└── 📁 dam-portofolio
-    ├── 📁 app           # Next.js App Router (Pages, Layouts, APIs)
-    ├── 📁 assets        # Static assets like images and branding
-    ├── 📁 components    # Atomic UI components (Shadcn, Custom)
-    ├── 📁 lib           # Shared libraries and third-party configs
-    ├── 📁 public        # Publicly accessible files
-    └── 📁 utils         # Helper functions and business logic
+dam-portofolio/
+├── src/
+│   ├── app/                         # Next.js routes, layouts, metadata, route handlers
+│   ├── components/                  # UI grouped by product domain
+│   │   ├── admin-dashboard/         # Protected admin dashboard
+│   │   │   ├── admin-dashboard.tsx  # Dashboard entry component
+│   │   │   ├── project-registry.tsx # Registry entry point
+│   │   │   ├── editor/
+│   │   │   │   ├── components/      # Editor-only UI components
+│   │   │   │   ├── gallery/         # Image gallery editor
+│   │   │   │   ├── hooks/           # Editor-only hooks
+│   │   │   │   ├── sections/        # Editor form sections
+│   │   │   │   └── types/           # Editor-specific shared types
+│   │   │   ├── models/              # Project models and transformations
+│   │   │   ├── navigation/          # Admin navigation and session UI
+│   │   │   ├── projects/            # Project library, table, stats, dialogs
+│   │   │   └── registry/
+│   │   │       ├── defaults/        # Initial registry values
+│   │   │       ├── dependencies/    # Dependency-related UI
+│   │   │       ├── dialogs/         # Registry dialogs and forms
+│   │   │       ├── graph/           # Registry graph and map rendering
+│   │   │       ├── groups/          # Group and membership UI
+│   │   │       ├── hooks/           # Registry-specific hooks
+│   │   │       └── types/           # Registry-specific shared types
+│   │   ├── admin-login/             # Admin login interface
+│   │   ├── analytics/               # Analytics and monitoring components
+│   │   ├── icons/                   # Project-owned icon components
+│   │   ├── layout/                  # Navbar, footer, and layout data
+│   │   │   └── data/
+│   │   ├── projects/                # Public project listing and detail UI
+│   │   │   ├── data/                # Project feature data
+│   │   │   └── modal/               # Project detail modal and subcomponents
+│   │   ├── providers/                # React context providers
+│   │   ├── sections/                 # Public homepage sections
+│   │   │   └── data/                # Section-specific data
+│   │   └── ui/                      # Reusable low-level UI primitives
+│   │       ├── *.tsx                # Primitive components and variants
+│   │       ├── card/
+│   │       ├── dialog/
+│   │       ├── select/
+│   │       ├── sheet/
+│   │       └── table/
+│   ├── hooks/                       # Hooks shared across features
+│   ├── lib/                         # Application services and integrations
+│   │   └── analytics/
+│   │       └── faro/
+│   ├── styles/                      # Global styles and design tokens
+│   └── utils/                       # Shared pure utilities and seed data
+├── db/                              # Ordered SQL migrations
+├── docs/                            # Project documentation and rules
+│   └── rules/                       # Repository-specific architecture rules
+├── public/                          # Public static assets
+├── scripts/                         # Database and storage maintenance scripts
+├── tests/                           # Automated tests
+├── .github/                         # CI workflows
+├── .vscode/                         # Shared editor settings and extensions
+├── Dockerfile
+├── package.json
+├── pnpm-lock.yaml
+├── prettier.config.mjs
+├── eslint.config.mjs
+├── tsconfig.json
+├── WEB_STANDARD.md                  # Reusable web engineering standard
+└── README.md
 ```
 
-## ⚙️ Installation
+The tree describes the current source ownership. Add new folders only when there is a real responsibility to organize; do not create empty or speculative layers.
 
-### Prerequisites
+## Project Rules
 
-- Node.js (Latest)
-- **pnpm** (Recommended)
-- Docker (Optional)
+Detailed repository-specific rules live in [docs/rules/](./docs/rules/README.md).
 
-### Local Development
+- [Folder structure](./docs/rules/folder-structure.md): where routes, components, hooks, services, and shared files belong.
+- [Component boundaries](./docs/rules/component-boundaries.md): one component per file, props types, helper extraction, hooks, and file-size guidance.
+- [Naming and imports](./docs/rules/naming-and-imports.md): naming conventions, source imports, and good/bad structure examples.
+- [Click outside & unsaved changes](./docs/rules/click-outside-and-unsaved-changes.md): dismissal behavior, dirty state, confirmation, and English error messages.
 
-1. Clone the repository:
+Read these rules before adding, moving, or refactoring application files. They define DAM Portfolio's actual domain-oriented structure and take precedence over generic folder examples in the shared engineering standard.
 
-   ```bash
-   git clone https://github.com/adamandp/dam-portofolio.git
-   cd dam-portofolio
-   ```
+## Getting Started
 
-2. Install dependencies:
+### Requirements
 
-   ```bash
-   pnpm install
-   ```
+- Node.js 24 (matches the repository CI environment).
+- pnpm 10.33.0 (declared in `package.json`).
+- The Dockerfile currently uses Node 20 Alpine images.
+- PostgreSQL database.
+- S3-compatible object storage for project image uploads and delivery.
+- An accessible Accounts Service for admin authentication.
 
-3. Run the development server:
-   ```bash
-   pnpm dev
-   ```
+### Install
 
-### Docker Support
+```bash
+git clone https://github.com/adamandp/dam-portofolio.git
+cd dam-portofolio
+pnpm install
+```
 
-To run the portfolio in a containerized environment:
+Configure the required environment variables, then run the development server:
+
+```bash
+pnpm dev
+```
+
+The application is available at [http://localhost:3000](http://localhost:3000).
+
+## Environment Variables
+
+Create a local `.env.local` file. Environment files are ignored by Git and must never be committed.
+
+| Variable                          | Required | Purpose                                                                                       |
+| --------------------------------- | -------- | --------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                    | Yes      | PostgreSQL connection string for project and registry data.                                   |
+| `PORTFOLIO_STORAGE_ENDPOINT`      | Yes      | S3-compatible object-storage endpoint.                                                        |
+| `PORTFOLIO_STORAGE_REGION`        | Yes      | Object-storage region.                                                                        |
+| `PORTFOLIO_STORAGE_BUCKET`        | Yes      | Bucket used for portfolio images.                                                             |
+| `PORTFOLIO_STORAGE_ACCESS_KEY`    | Yes      | Object-storage access key.                                                                    |
+| `PORTFOLIO_STORAGE_SECRET_KEY`    | Yes      | Object-storage secret key.                                                                    |
+| `ACCOUNTS_SERVICE_URL`            | No       | Accounts Service base URL. Defaults to `https://dam-portofolio-as.vercel.app`.                |
+| `NEXT_PUBLIC_FARO_ENABLED`        | No       | Set to `true` at build time to enable the browser analytics SDK on eligible production pages. |
+| `GOOGLE_SITE_VERIFICATION`        | No       | Google Search Console site verification token.                                                |
+| `PORTFOLIO_PLAYGROUND`            | No       | Enables playground-specific behavior when set to `1`.                                         |
+| `PORTFOLIO_PUBLIC_STORAGE_ORIGIN` | No       | Playground public storage origin override.                                                    |
+| `PORTFOLIO_INSECURE_HTTP_PREVIEW` | No       | Set to `1` only for an explicitly configured HTTP preview environment.                        |
+| `PORTFOLIO_BUILD_STAGING`         | No       | Uses a separate Next.js build output directory when set to `1`.                               |
+| `VERCEL_ENV`                      | Platform | Supplied by Vercel to identify the deployment environment.                                    |
+
+The five `PORTFOLIO_STORAGE_*` variables are read when the storage integration is initialized. Configure them in every environment that builds or runs code importing that integration.
+
+Never expose database credentials, Accounts Service secrets, or object-storage credentials through `NEXT_PUBLIC_*` variables.
+
+## Database
+
+SQL migrations are stored in `db/` and are applied in version order.
+
+```bash
+pnpm db:migrate
+```
+
+The migration command requires `DATABASE_URL`. It applies the portfolio schema and registry migrations and seeds the initial project records from the repository's static project data.
+
+Before running migrations against a production database:
+
+1. Confirm the target database and environment.
+2. Take and verify a database backup.
+3. Review the pending SQL migrations.
+4. Run the migration and verify the resulting schema and records.
+
+### Object Storage Audit
+
+The storage audit is read-only. It compares image references in the configured database with objects under the portfolio `projects/` prefix.
+
+```bash
+node scripts/audit-storage.mts
+```
+
+It requires database and object-storage read credentials. Review the report before taking any cleanup action. If a bucket is shared by multiple environments or databases, one database is not a complete reference source; never delete objects based only on a single-database audit.
+
+## Development Standards
+
+The detailed engineering rules are maintained in [WEB_STANDARD.md](./WEB_STANDARD.md). That document covers TypeScript, React and Next.js, component boundaries, APIs, security, accessibility, testing, formatting, and delivery.
+
+### Formatting
+
+Prettier is the formatting authority. The repository includes VS Code settings for:
+
+- Format on save.
+- Format on paste and format on type.
+- Auto-save after a one-second delay.
+- Two-space indentation and LF line endings.
+
+Install the recommended Prettier VS Code extension if it is not already installed. Formatting should happen automatically while editing; `pnpm format` is available for formatting the repository manually.
+
+### Component Rules — Quick Reference
+
+1. One React component function per component file.
+2. Keep only that component's props types/interfaces alongside it.
+3. Extract reusable functions, hooks, and data into dedicated modules.
+4. Group components by domain and then by responsibility.
+5. Keep feature-specific hooks, types, and data inside the owning feature.
+6. Keep generic UI primitives in `components/ui/`.
+7. Keep `app/` focused on routes and composition.
+8. Do not leave loose component files in the root of `components/`.
+9. Avoid catch-all folders and speculative abstractions.
+10. Preserve behavior when moving or refactoring files.
+
+## Verification
+
+Run the relevant checks before committing:
+
+```bash
+pnpm format:check
+pnpm lint
+pnpm exec next typegen
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+The GitHub Actions workflow runs formatting checks, tests, ESLint, Next.js type generation, and TypeScript type checking on pushes and pull requests.
+
+A production build also needs the environment required by the modules included in the build. A successful type check does not replace a production build.
+
+## Deployment
+
+### Vercel
+
+- Production canonical URL: `https://adamandp.com`.
+- Production is indexable; preview and playground environments are configured as noindex.
+- The application exposes `/robots.txt`, `/sitemap.xml`, project detail routes, and Open Graph metadata.
+- Configure database, Accounts Service, and object-storage environment variables in the deployment environment.
+- Configure `NEXT_PUBLIC_FARO_ENABLED=true` at build time only where production visitor analytics should run.
+
+After a production release, verify the homepage, representative project detail pages, admin login, project editing, image delivery, and registry behavior. Submit the sitemap in Google Search Console after verifying domain ownership. Search indexing and ranking are not guaranteed.
+
+### Docker
+
+The Dockerfile uses Next.js standalone output. Its builder stage runs `pnpm build`, so the required build-time configuration must be provided securely. The running container also needs its runtime environment variables.
 
 ```bash
 docker build -t dam-portofolio .
-docker run -p 3000:3000 dam-portofolio
+docker run --env-file .env.local -p 3000:3000 dam-portofolio
 ```
 
-## 🤝 Standards
+The current Dockerfile does not define build arguments or BuildKit secret mounts. Configure a secure build pipeline before using it with production credentials; do not bake secrets into the image or commit the environment file.
 
-I welcome follow these standards to make this "unfair experience" even better:
+## Visitor Analytics
 
-### 1. Commit Conventions
+Dashboard: [Portfolio Visitor Analytics](https://grafana.adamandp.com/d/visitor-analytics/portfolio-analytics)
 
-We follow [Conventional Commits](https://www.conventionalcommits.org/):
+Browser telemetry uses Grafana Faro and the centralized pipeline:
 
-- `feat:` for new features.
-- `fix:` for bug fixes.
-- `docs:` for documentation changes.
-- `style:` for formatting/styling updates.
+```text
+Browser
+  → Faro Web SDK
+  → Cloudflare / Nginx
+  → Grafana Alloy
+  → Loki
+  → Grafana
+```
 
-### 2. Coding Best Practices
+Analytics are limited to eligible canonical public pages. The browser SDK respects Do Not Track, Global Privacy Control, and the site's analytics opt-out preference. Preview and development environments remain disabled.
 
-- **Strict Typing**: No `any`. Use interfaces and types for all props and data structures.
-- **Component Atomicism**: Keep components small, reusable, and focused on a single responsibility.
-- **Linting**: Ensure code passes `pnpm lint` before pushing.
-- **Performance**: Optimize images using `next/image` and keep client-side motion effects efficient.
+The event pipeline validates and normalizes visitor events before they are stored. Raw referrer URLs, account data, tokens, full error messages, and stack traces must not be sent as visitor telemetry.
 
-## 📄 License
+## Contributing
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Keep changes focused and reviewable.
 
----
-
-_Engineered with ☕ and passion by **Adam Developer**._
-
-
-## Production release and SEO
-
-- Canonical domain: https://adamandp.com. Production exposes /robots.txt, /sitemap.xml, and public project detail URLs. Preview is noindex.
-- Run pnpm test, pnpm lint, pnpm typecheck, pnpm build before release.
-- The release has a temporary legacy read bridge. Stage a production deployment without assigning the domain, verify it, then promote and apply the relational migration with a backup. Admin writes require the relational schema.
-- Submit the production sitemap in Google Search Console, verify ownership, inspect the home page and representative project URLs, and enable Search generative AI visibility where available. Indexing and ranking are not guaranteed.
-- Object storage maintenance: direct deletion is disabled until all environments are checked. Run the read-only storage audit using appropriately scoped storage-read credentials. Never treat a single database as the complete reference set when a bucket is shared.
-
-
-## Centralized visitor analytics
-
-Dashboard: https://grafana.adamandp.com/d/visitor-analytics/portfolio-analytics
-
-Browser telemetry uses one Faro SDK and one transport: browser → Cloudflare/Nginx → Alloy → Loki → Grafana. Production enables it with `NEXT_PUBLIC_FARO_ENABLED=true`. Only canonical public pages are tracked. Custom page_view and heartbeat events retain the existing browser ID (30-day expiry), tab session (30-minute inactivity), normalized referrer category and viewport device class. Alloy validates and normalizes visitor events into the historical JSON log schema so existing dashboard queries continue to work. Country is unknown for new direct Faro events because the previous Vercel geolocation header is no longer available. Web Vitals and redacted error types use the same SDK and transport, with separate log records. DNT/GPC and footer opt-out are respected. No raw referrer URLs, account data, full error text or stack traces are sent in telemetry events. Preview and development remain disabled. The previous /api/analytics transport and server-only VISITOR_ANALYTICS_* settings are no longer needed.
+- Follow [Conventional Commits](https://www.conventionalcommits.org/).
+- Use `feat`, `fix`, `refactor`, `style`, `test`, `docs`, or `chore` prefixes.
+- Update documentation when architecture, environment variables, or operational behavior changes.
+- Do not commit secrets, local environment files, generated build output, or unrelated editor state.
+- Do not claim checks have passed unless they were actually run.
